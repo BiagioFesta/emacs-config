@@ -193,7 +193,7 @@
     :init
     (setq flycheck-emacs-lisp-load-path 'inherit)
     :config
-    (global-flycheck-mode))
+    (global-flycheck-mode 1))
   (declare-function global-flycheck-mode "flycheck"))
 
 (defun bf-config--general-packages--keytar ()
@@ -305,7 +305,7 @@
   (use-package ivy-rich
     :ensure t
     :config
-    (ivy-rich-mode))
+    (ivy-rich-mode 1))
   (declare-function ivy-rich-mode "ivy-rich"))
 
 (defun bf-config--general-packages--json-mode ()
@@ -333,7 +333,7 @@
     (add-to-list 'golden-ratio-extra-commands 'ace-window)
     (add-to-list 'golden-ratio-extra-commands 'magit-status)
     :init
-    (golden-ratio-mode))
+    (golden-ratio-mode 1))
   (declare-function golden-ratio-mode "golden-ratio"))
 
 (defun bf-config--general-packages ()
