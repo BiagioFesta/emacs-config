@@ -214,6 +214,7 @@
     :after (spinner yasnippet)
     :init
     (setq lsp-keymap-prefix "C-c l")
+    (setq lsp-disabled-clients '(taplo))
     :hook
     (((c-mode c++-mode) . (lambda () (setq-default lsp-lens-enable nil)))
      (text-mode . lsp-deferred)

@@ -69,6 +69,19 @@
     :ensure t
     :after rust-mode))
 
+(defun bf-config--prog-packages--rust--crates-lsp--start ()
+  "Start the `crates-lsp' client, with inlay hints, in Cargo.toml buffers."
+  (when (equal "Cargo.toml" (file-name-nondirectory (or buffer-file-name "")))
+    (setq-local lsp-inlay-hint-enable t)
+    (lsp-deferred)))
+
+(defun bf-config--prog-packages--rust--crates-lsp ()
+  "Configure the `crates-lsp' client to annotate crate versions in Cargo.toml."
+  (add-hook 'conf-toml-mode-hook
+            #'bf-config--prog-packages--rust--crates-lsp--start)
+  (add-hook 'toml-ts-mode-hook
+            #'bf-config--prog-packages--rust--crates-lsp--start))
+
 (defun bf-config--prog-packages--protobuf-mode ()
   "Install and configure package `protobuf-mode'."
   (use-package protobuf-mode
@@ -90,6 +103,7 @@
   (bf-config--prog-packages--c-cpp--google-c-style)
   (bf-config--prog-packages--rust--rust-mode)
   (bf-config--prog-packages--rust--rustic)
+  (bf-config--prog-packages--rust--crates-lsp)
   (bf-config--prog-packages--protobuf-mode)
   (bf-config--prog-packages--rust-playground))
 
