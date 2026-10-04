@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; bf-config-vars.el --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Variables used in the configuration.

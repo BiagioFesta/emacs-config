@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; bf-config-general-settings.el  --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   General configuration settings.

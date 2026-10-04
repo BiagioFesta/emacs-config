@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; bf-config-utilities.el  --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Define simple function utilities.

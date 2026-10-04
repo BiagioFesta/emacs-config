@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; early-init.el --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Early Init configuration.

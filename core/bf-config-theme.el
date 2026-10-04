@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; bf-config-theme.el  --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Configuration for theme.

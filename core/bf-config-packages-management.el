@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; bf-config-packages-management.el  --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Configure packages archive and manager.

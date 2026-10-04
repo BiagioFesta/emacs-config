@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; bf-config-general-packages.el  --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Install and configure general packages.

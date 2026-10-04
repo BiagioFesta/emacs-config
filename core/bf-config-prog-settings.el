@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; bf-config-prog-settings.el  --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Programming configuration settings.

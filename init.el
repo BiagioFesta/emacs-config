@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; Configuration --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Emacs configuration by Biagio Festa

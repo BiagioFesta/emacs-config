@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;;; bf-config-custom-vars.el --- Biagio's Emacs Configuration
 ;;; Commentary:
 ;;;   Setting custom vars.
