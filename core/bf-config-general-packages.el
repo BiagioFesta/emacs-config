@@ -296,9 +296,13 @@
   "Install and configure package `exec-path-from-shell'."
   (use-package exec-path-from-shell
     :ensure t
+    :if (or (memq window-system '(mac ns x pgtk)) (daemonp))
+    :custom
+    ;; Login shell only: keep PATH setup in ~/.zshenv / ~/.zprofile, not ~/.zshrc.
+    (exec-path-from-shell-arguments '("-l"))
+    (exec-path-from-shell-variables '("PATH" "MANPATH" "NPM_TOKEN"))
     :config
-    (when (daemonp)
-      (exec-path-from-shell-initialize)))
+    (exec-path-from-shell-initialize))
   (declare-function exec-path-from-shell-initialize "exec-path-from-shell"))
 
 (defun bf-config--general-packages--ivy-rich ()
