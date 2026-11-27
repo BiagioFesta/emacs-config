@@ -1,33 +1,25 @@
-;; -*- lexical-binding: t; -*-
-;;; Configuration --- Biagio's Emacs Configuration
+;;; init.el --- Main initialization -*- lexical-binding: t; -*-
+
+;; Copyright (C) 2026 Biagio Festa
+
 ;;; Commentary:
-;;;   Emacs configuration by Biagio Festa
+
+;; Thin loader.  Each feature lives in its own module under modules/,
+;; and is enabled here by requiring it.  Personal commands live in
+;; user-lisp/, which Emacs 31 byte-compiles and autoloads on its own.
+;;
+;; Machine-specific settings go in local.el (git-ignored), loaded last.
 
 ;;; Code:
-(add-to-list 'load-path (concat user-emacs-directory "core/"))
-(add-to-list 'load-path (concat user-emacs-directory "etc/"))
 
-(require 'bf-config-custom-vars)
-(bf-config--custom-vars)
+(add-to-list 'load-path (expand-file-name "modules/" user-emacs-directory))
 
-(require 'bf-config-packages-management)
-(bf-config--packages-management)
+;;;; Modules
 
-(require 'bf-config-general-settings)
-(require 'bf-config-general-packages)
-(require 'bf-config-prog-settings)
-(require 'bf-config-prog-packages)
-(require 'bf-config-theme)
-(require 'bf-config-utilities)
+(require 'bf-config-core)
 
-(defun bf-config--load-config ()
-  "Load the entire configuration."
-  (bf-config--general-settings)
-  (bf-config--general-packages)
-  (bf-config--prog-settings)
-  (bf-config--prog-packages)
-  (bf-config--theme))
+;;;; Local overrides
 
-(bf-config--load-config)
+(bf-config-load-local-file)
 
 ;;; init.el ends here

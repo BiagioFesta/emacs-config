@@ -1,0 +1,15 @@
+# State, caches and generated files (see `bf-config-var-directory').
+/var/
+
+# Per-machine settings.
+/local.el
+
+# Files Emacs may still create directly under the config directory.
+/auto-save-list/
+/eln-cache/
+/elpa/
+/transient/
+
+# Byte-code and autoloads generated from user-lisp/.
+*.elc
+/user-lisp/.user-lisp-autoloads.el
