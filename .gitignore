@@ -7,3 +7,4 @@
 /transient/
 *.elc
 /user-lisp/.user-lisp-autoloads.el
+.DS_Store
