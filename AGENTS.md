@@ -1,0 +1,46 @@
+# AGENTS.md
+
+Guidelines for humans and AI agents working on this Emacs configuration.
+
+## Scope
+
+- Requires Emacs 31.1 or newer.
+- Built-in features come first. Add a third-party package only when no built-in does the job well.
+- Targets macOS and Linux. Windows support is nice-to-have.
+- OS-specific code lives in its own module.
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `early-init.el` | Only what must run before packages and the first frame |
+| `init.el` | Thin loader: `require`s the modules in order |
+| `modules/bf-config-*.el` | Configuration, one feature per module |
+| `user-lisp/` | Personal commands and helpers. Emacs byte-compiles them and generates autoloads |
+| `var/` | State and caches (git-ignored) |
+| `local-preload.el` | Per-machine settings loaded before the modules (git-ignored) |
+| `local.el` | Per-machine settings loaded after the modules (git-ignored) |
+
+## Code style
+
+- **Namespace:** everything is prefixed with `bf-config-`. Private symbols use `bf-config--`.
+- **File headers:** every file has a `lexical-binding: t` cookie, standard headers and `;;;;` outline sections.
+- **Modules:** each module ends with `(provide 'bf-config-NAME)`.
+- **Options:** user-tunable settings are `defcustom`s in the `bf-config` group.
+- **Packages:** configure them with `use-package`. Third-party packages declare `:ensure t` explicitly.
+- **Comments:**
+  - Comment only when the code cannot say it: invariants, non-obvious reasons, ordering constraints.
+  - Never restate what the code does.
+  - Prefer a better name over a comment.
+  - Docstrings document every public symbol, concisely.
+
+## Workflow
+
+- `make check` byte-compiles everything and fails on any warning. It must pass before a commit.
+- `make run` / `make tty` launch Emacs with this config, isolated from `~/.emacs.d`.
+- Build one layer at a time and test it in a running Emacs.
+
+## Commits
+
+- Use [Conventional Commits](https://www.conventionalcommits.org/): `feat(scope): …`, `fix: …`, `chore: …`
+- Keep messages short and explain **why** more than what.
