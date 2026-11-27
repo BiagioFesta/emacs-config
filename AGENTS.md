@@ -25,6 +25,8 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 | `var/` | State and caches (git-ignored) |
 | `local-preload.el` | Per-machine settings loaded before the modules (git-ignored) |
 | `local.el` | Per-machine settings loaded after the modules (git-ignored) |
+| `bench/` | Benchmark harness (`bench/run`, `make bench`) |
+| `docs/adr/` | Architecture decision records |
 
 ## Code style
 
@@ -45,7 +47,7 @@ The config is optimised for speed, large codebases and large files. Every change
 
 - **Weigh each setting's cost** in memory, CPU (redisplay, timers, hooks) and filesystem (stat calls, file watchers, disk writes).
 - **Ask before enabling anything with a recurring cost.** Timers, idle work, `post-command-hook`/`after-change-functions` hooks, file watchers and periodic disk writes (for example, auto-save) all count.
-- **Back every performance claim** with several authoritative sources, and with a local benchmark (`make bench-*`) where possible. Record the numbers in the commit message, never in code comments.
+- **Back every performance claim** with several authoritative sources, and with a local benchmark (`bench/run`) where possible. Record the numbers in the commit message, never in code comments.
 - **Defer loading:** use `:hook`, `:commands`, `:defer` or autoloads. Nothing loads at startup unless it is needed at startup.
 - **Watch startup time and GC count** (reported on every start). A regression needs a reason.
 
@@ -54,6 +56,7 @@ The config is optimised for speed, large codebases and large files. Every change
 - `make check` byte-compiles everything and fails on any warning. It must pass before a commit.
 - `make run` / `make tty` launch Emacs with this config, isolated from `~/.emacs.d`.
 - Build one layer at a time and test it in a running Emacs.
+- Record significant decisions, with their alternatives and evidence, as ADRs in `docs/adr/` (see ADR 0001). Keep this file to guidelines.
 
 ## Commits
 
