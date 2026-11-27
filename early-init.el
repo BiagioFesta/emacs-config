@@ -1,18 +1,9 @@
 ;;; early-init.el --- Early initialization -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2026 Biagio Festa
-
 ;;; Commentary:
 
-;; Loaded before the package system and before the first frame is
-;; drawn.  Only settings that *must* happen this early live here:
-;;
-;;   - the minimum Emacs version guard;
-;;   - directory layout that Emacs reads before init.el;
-;;   - startup performance tweaks (restored once startup is done);
-;;   - initial frame appearance (avoids a flash of unstyled UI).
-;;
-;; Everything else belongs to the modules loaded from init.el.
+;; Only what must happen before packages are activated and the first
+;; frame is drawn.
 
 ;;; Code:
 
@@ -29,40 +20,42 @@
 
 (defconst bf-config-var-directory
   (expand-file-name "var/" user-emacs-directory)
-  "Directory for state, caches and other generated files.
-Kept out of version control, so the configuration tree stays clean.")
+  "Directory for state, caches and other generated files.")
 
 (make-directory bf-config-var-directory t)
 
-;; `user-lisp-directory' defaults to a path computed when Emacs was
-;; built (always ~/.emacs.d/user-lisp/).  Recompute it so it follows
-;; `user-emacs-directory', e.g. when running with --init-directory.
+;; The default is computed at build time as ~/.emacs.d/user-lisp/,
+;; ignoring --init-directory.
 (setq user-lisp-directory (expand-file-name "user-lisp/" user-emacs-directory))
 
-;; Prefer a newer .el over a stale .elc of the same module.
 (setq load-prefer-newer t)
+
+;;;; Package system
+
+;; Packages are activated right after this file.
+(setq package-user-dir (expand-file-name "elpa/" bf-config-var-directory)
+      package-quickstart-file
+      (expand-file-name "package-quickstart.el" bf-config-var-directory))
 
 ;;;; Startup performance
 
 (defconst bf-config-gc-cons-threshold (* 64 1024 1024)
-  "Value of `gc-cons-threshold' to use once startup has finished.")
+  "Value of `gc-cons-threshold' once startup has finished.")
 
 (defvar bf-config--startup-file-name-handler-alist file-name-handler-alist
-  "Value of `file-name-handler-alist' saved before startup.")
+  "Value of `file-name-handler-alist' before startup.")
 
 (defun bf-config--restore-startup-settings ()
-  "Restore the settings relaxed for a faster startup.
-Handlers registered during startup are kept alongside the original ones."
+  "Restore the settings relaxed to speed up startup.
+Handlers registered during startup are kept."
   (setq gc-cons-threshold bf-config-gc-cons-threshold
         file-name-handler-alist
         (delete-dups (append file-name-handler-alist
                              bf-config--startup-file-name-handler-alist))))
 
-;; Avoid garbage collection while loading the configuration.
 (setq gc-cons-threshold most-positive-fixnum)
 
-;; Every `load' and `require' consults `file-name-handler-alist'.  Keep
-;; only the compressed-file handler, needed to load *.el.gz sources.
+;; Consulted by every `load'; only the *.el.gz handler is needed.
 (setq file-name-handler-alist
       (when-let* ((handler (rassq 'jka-compr-handler file-name-handler-alist)))
         (list handler)))
@@ -71,34 +64,26 @@ Handlers registered during startup are kept alongside the original ones."
 
 ;;;; Native compilation
 
-(defvar native-comp-async-report-warnings-errors) ; Defined in comp-run.el.
+(defvar native-comp-async-report-warnings-errors)
 
 (when (featurep 'native-compile)
-  ;; Async compilation warnings are noise for third-party packages;
-  ;; they are still recorded in the *Warnings* buffer log.
   (setq native-comp-async-report-warnings-errors 'silent)
   (startup-redirect-eln-cache
    (expand-file-name "eln-cache/" bf-config-var-directory)))
 
 ;;;; Initial frame
 
-;; Disable UI chrome through frame parameters, before the first frame
-;; exists, so it is never drawn and then removed.
+;; Set through frame parameters so the chrome is never drawn at all.
 (push '(menu-bar-lines . 0) default-frame-alist)
 (push '(tool-bar-lines . 0) default-frame-alist)
 (push '(vertical-scroll-bars) default-frame-alist)
 (push '(horizontal-scroll-bars) default-frame-alist)
-
-;; Keep the mode variables in sync with the frame parameters above.
 (setq menu-bar-mode nil
       tool-bar-mode nil
       scroll-bar-mode nil)
 
-;; Do not resize the frame when fonts or UI elements change, and allow
-;; sizes that are not a multiple of the character cell.
 (setq frame-inhibit-implied-resize t
-      frame-resize-pixelwise t)
-
-(setq inhibit-startup-screen t)
+      frame-resize-pixelwise t
+      inhibit-startup-screen t)
 
 ;;; early-init.el ends here
