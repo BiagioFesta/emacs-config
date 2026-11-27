@@ -12,6 +12,7 @@
 (bf-config-load-local-file bf-config-local-preload-file)
 
 (require 'bf-config-packages)
+(require 'bf-config-defaults)
 
 (bf-config-load-local-file bf-config-local-file)
 
