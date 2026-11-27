@@ -31,7 +31,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 ## Code style
 
 - **Namespace:** everything is prefixed with `bf-config-`. Private symbols use `bf-config--`.
-- **File headers:** every file has a `lexical-binding: t` cookie, standard headers and `;;;;` outline sections.
+- **File headers:** every file, including `local.el` and `local-preload.el`, has a `lexical-binding: t` cookie (Emacs 31 warns when it is missing), standard headers and `;;;;` outline sections.
 - **Modules:** each module ends with `(provide 'bf-config-NAME)`.
 - **Options:** user-tunable settings are `defcustom`s in the `bf-config` group.
 - **Packages:** configure them with `use-package`. Third-party packages declare `:ensure t` explicitly.
