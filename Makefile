@@ -1,8 +1,11 @@
 EMACS   ?= emacs
 CONFIG  := $(abspath .)
-SOURCES := early-init.el init.el $(wildcard modules/*.el) $(wildcard user-lisp/*.el)
+SOURCES := early-init.el init.el $(wildcard modules/*.el) $(wildcard user-lisp/*.el) $(wildcard bench/*.el)
 
-.PHONY: run tty check clean
+BENCH_DATA := $(CONFIG)/var/bench
+REPO       ?= $(CONFIG)
+
+.PHONY: run tty check clean bench bench-data
 
 run:
 	$(EMACS) --init-directory=$(CONFIG) --debug-init
@@ -27,6 +30,26 @@ check:
 	  --eval '(setq byte-compile-error-on-warn t)' \
 	  -f batch-byte-compile $(SOURCES) </dev/null; \
 	status=$$?; rm -rf "$$out"; exit $$status
+
+# Variants are compared by passing SETUP='(setq ...)'; see bench/run.
+bench: bench-data
+	@bench/run startup
+	@bench/run open-files $(REPO)
+	@bench/run scroll $(BENCH_DATA)/large.c
+	@bench/run long-line $(BENCH_DATA)/long-line.json
+
+bench-data: $(BENCH_DATA)/large.c $(BENCH_DATA)/long-line.json
+
+# About 3.5 MB of C, and 1 MB of minified JSON on a single line.
+$(BENCH_DATA)/large.c:
+	@mkdir -p $(@D)
+	@awk 'BEGIN { for (i = 0; i < 50000; i++) \
+	  printf "static int fn_%d(int x) { return x * %d + (x >> 3); /* note */ }\n", i, i }' >$@
+
+$(BENCH_DATA)/long-line.json:
+	@mkdir -p $(@D)
+	@awk 'BEGIN { printf "["; for (i = 0; i < 25000; i++) \
+	  printf "%s{\"id\":%d,\"name\":\"item-%d\",\"ok\":true}", (i ? "," : ""), i, i; print "]" }' >$@
 
 clean:
 	@find . -name '*.elc' -not -path './var/*' -delete

@@ -1,0 +1,67 @@
+#!/bin/sh
+# Usage: bench/run SCENARIO [ARG]
+#   RUNS=N        repetitions (default 5)
+#   TIMEOUT=S     seconds before a run is abandoned (default 60)
+#   SETUP=ELISP   variant evaluated before the scenario
+#   EMACS_ARGS    extra Emacs arguments, e.g. -Q for a baseline
+#   PROFILE=FILE  write the CPU profiler call tree of the last run to FILE
+#
+# Runs Emacs in a pseudo-terminal so redisplay is real, against a
+# throwaway copy of the config, and prints min/median/mean seconds.
+
+set -eu
+
+scenario=$1
+arg=${2:-}
+runs=${RUNS:-5}
+here=$(cd "$(dirname "$0")" && pwd)
+config=$(mktemp -d)
+results=$(mktemp)
+trap 'rm -rf "$config" "$results"' EXIT
+
+# Run "$@" with a timeout, reading from a pipe that never delivers EOF.
+# EOF on stdin looks like pending input to Emacs, which cuts short work
+# that yields to the user (auto-revert passes) and file notifications.
+# A child keeps the pipe open until the command exits.
+with_timeout_and_open_stdin() {
+  perl -e '
+    my $timeout = shift;
+    pipe(my $r, my $w) or die;
+    if (!fork) { close $r; my $p = getppid; sleep 1 while getppid == $p; exit }
+    close $w;
+    open STDIN, "<&", $r or die;
+    alarm $timeout;
+    exec @ARGV or die;
+  ' "$@"
+}
+
+(cd "$here/.." && cp -R early-init.el init.el modules "$config/")
+[ -d "$here/../user-lisp" ] && cp -R "$here/../user-lisp" "$config/"
+
+i=0
+while [ "$i" -lt "$runs" ]; do
+  out=$(mktemp)
+  BF_BENCH_SCENARIO=$scenario BF_BENCH_ARG=$arg BF_BENCH_OUT=$out \
+  BF_BENCH_SETUP=${SETUP:-} BF_BENCH_PROFILE=${PROFILE:-} TERM=vt100 \
+    with_timeout_and_open_stdin "${TIMEOUT:-60}" \
+    script -q /dev/null emacs -nw --init-directory="$config" ${EMACS_ARGS:-} \
+      -l "$here/bf-bench.el" \
+      --eval "(add-hook 'emacs-startup-hook #'bf-bench-run 200)" \
+      >/dev/null 2>&1 || true
+  line=$(cat "$out")
+  rm -f "$out"
+  case $line in
+    "")      echo "$scenario: timed out after ${TIMEOUT:-60}s" >&2; break ;;
+    ERROR*)  echo "$scenario: $line" >&2; break ;;
+    *)       echo "$line" >>"$results" ;;
+  esac
+  i=$((i + 1))
+done
+
+[ -s "$results" ] || exit 1
+sort -n "$results" | awk -v s="$scenario" '
+  { t[NR] = $1; sum += $1; gc += $2; gct += $3 }
+  END {
+    printf "%-10s runs=%d  min=%.4fs  median=%.4fs  mean=%.4fs  gcs=%.1f  gc-pause=%.1fms\n",
+      s, NR, t[1], t[int((NR + 1) / 2)], sum / NR, gc / NR, (gc ? 1000 * gct / gc : 0)
+  }'
