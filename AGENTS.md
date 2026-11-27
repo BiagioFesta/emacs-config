@@ -9,6 +9,11 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 - Targets macOS and Linux. Windows support is nice-to-have.
 - OS-specific code lives in its own module.
 
+## Minimalism
+
+- **Keep the configuration as small as possible.** Prefer Emacs defaults.
+- **Add custom code only for a real, demonstrated gain.** That covers hooks, advice and behaviour that replaces a default. Marginal or occasional benefits do not justify the code that must be maintained.
+
 ## Layout
 
 | Path | Purpose |
