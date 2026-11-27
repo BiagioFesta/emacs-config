@@ -5,6 +5,7 @@
 #   SETUP=ELISP   variant evaluated before the scenario
 #   EMACS_ARGS    extra Emacs arguments, e.g. -Q for a baseline
 #   PROFILE=FILE  write the CPU profiler call tree of the last run to FILE
+#   CONFIG_DIR=D  run against D, kept as is, instead of a throwaway copy
 #
 # Runs Emacs in a pseudo-terminal so redisplay is real, against a
 # throwaway copy of the config, and prints min/median/mean seconds.
@@ -15,9 +16,9 @@ scenario=$1
 arg=${2:-}
 runs=${RUNS:-5}
 here=$(cd "$(dirname "$0")" && pwd)
-config=$(mktemp -d)
+scratch=$(mktemp -d)
 results=$(mktemp)
-trap 'rm -rf "$config" "$results"' EXIT
+trap 'rm -rf "$scratch" "$results"' EXIT
 
 # Run "$@" with a timeout, reading from a pipe that never delivers EOF.
 # EOF on stdin looks like pending input to Emacs, which cuts short work
@@ -35,8 +36,17 @@ with_timeout_and_open_stdin() {
   ' "$@"
 }
 
-(cd "$here/.." && cp -R early-init.el init.el modules "$config/")
-[ -d "$here/../user-lisp" ] && cp -R "$here/../user-lisp" "$config/"
+config=${CONFIG_DIR:-$scratch}
+if [ -z "${CONFIG_DIR:-}" ]; then
+  (cd "$here/.." && rsync -a --exclude "*.elc" early-init.el init.el modules "$config/")
+  [ -d "$here/../user-lisp" ] && cp -R "$here/../user-lisp" "$config/"
+  # Reuse the installed packages, so runs never download or install.
+  if [ -d "$here/../var/elpa" ]; then
+    mkdir -p "$config/var"
+    rsync -a --exclude 'gnupg/S.*' "$here/../var/elpa" "$config/var/"
+    cp "$here"/../var/package-quickstart.el* "$config/var/" 2>/dev/null || true
+  fi
+fi
 
 i=0
 while [ "$i" -lt "$runs" ]; do
