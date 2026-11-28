@@ -58,6 +58,16 @@ next.
 | `c` | compile | | |
 | `k` | kill project buffers | | |
 
+| `SPC c` code | | | |
+|---|---|---|---|
+| `a` | code actions (fixes) | `x` | errors in this buffer |
+| `r` | rename symbol | `X` | errors in the project |
+| `f` | format buffer | `n` / `p` | next / previous error |
+| `o` | organize imports | `l` | start the language server |
+| `d` | go to definition (`gd`) | `q` | stop the language server |
+| `D` | find references | | |
+| `i` | find implementation | | |
+
 | `SPC g` git | | | |
 |---|---|---|---|
 | `g` | status (magit) | `n` / `p` | next / previous change |
@@ -140,6 +150,25 @@ Standard Emacs keys also use consult:
 | `M-y` | paste from the kill ring |
 | `M-g g` / `M-g i` | go to line / jump to definition |
 | `M-s l` / `M-s r` | search lines / search project |
+
+---
+
+## Programming: tree-sitter, eglot, flymake
+
+| Feature | What it does |
+|---|---|
+| Tree-sitter | Every language uses its tree-sitter mode: faster highlighting and indentation. The first time you open a language, Emacs asks to install its grammar (it needs git and a C compiler); grammars go to `var/tree-sitter/` |
+| eglot | Language servers (LSP): completion, go to definition, rename, code actions. It starts by itself in C, C++, Go, Rust, Python, JavaScript, TypeScript and Lua, if the server is installed; elsewhere use `SPC c l` |
+| flymake | Shows errors and warnings from the language server, in the fringe and with `SPC c x` |
+
+eglot needs the server on `PATH`, for example `clangd`, `gopls`,
+`rust-analyzer`, `pyright`, `typescript-language-server`,
+`lua-language-server`. Without it, opening such a file shows a
+one-line warning. A server stops when you close its last buffer.
+Inlay hints (types shown inline as overlays) are turned off.
+
+Formatting runs only when you ask (`SPC c f`). In files over a few MB,
+typing in a tree-sitter mode slows down: each key reparses the file.
 
 ---
 

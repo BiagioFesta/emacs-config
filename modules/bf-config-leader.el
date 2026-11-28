@@ -47,6 +47,22 @@
   "i" 'consult-imenu
   "u" 'vundo)
 
+(defvar-keymap bf-config-leader-code-map
+  :doc "Leader keys for code: eglot and flymake."
+  "l" 'eglot
+  "a" 'eglot-code-actions
+  "r" 'eglot-rename
+  "f" 'eglot-format-buffer
+  "o" 'eglot-code-action-organize-imports
+  "i" 'eglot-find-implementation
+  "d" 'xref-find-definitions
+  "D" 'xref-find-references
+  "x" 'flymake-show-buffer-diagnostics
+  "X" 'flymake-show-project-diagnostics
+  "n" 'flymake-goto-next-error
+  "p" 'flymake-goto-prev-error
+  "q" 'eglot-shutdown)
+
 (defvar-keymap bf-config-leader-git-map
   :doc "Leader keys for git."
   "g" 'magit-status
@@ -96,6 +112,7 @@
   "b" (cons "buffer" bf-config-leader-buffer-map)
   "p" (cons "project" bf-config-leader-project-map)
   "s" (cons "search" bf-config-leader-search-map)
+  "c" (cons "code" bf-config-leader-code-map)
   "g" (cons "git" bf-config-leader-git-map)
   "w" (cons "window" bf-config-leader-window-map)
   "TAB" (cons "workspace" bf-config-leader-workspace-map)

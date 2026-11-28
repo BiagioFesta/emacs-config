@@ -20,6 +20,7 @@
 (require 'bf-config-windows)
 (require 'bf-config-editing)
 (require 'bf-config-git)
+(require 'bf-config-prog)
 (require 'bf-config-leader)
 
 (bf-config-load-local-file bf-config-local-file)
