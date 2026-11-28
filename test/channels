@@ -30,11 +30,9 @@ with_timeout_and_open_stdin() {
   ' "$@"
 }
 
-# Emacs expression writing the startup warnings, or "none", to FILE.
-# Loading every package first runs the configuration deferred until a
-# package loads; use-package reports its errors as warnings.
+# Emacs expression running test/startup-checks.el, reporting to FILE.
 startup_report() {
-  printf '%s' "(add-hook 'emacs-startup-hook (lambda () (dolist (p package-activated-list) (with-demoted-errors \"Loading %S\" (require p nil t))) (write-region (if (get-buffer \"*Warnings*\") (with-current-buffer \"*Warnings*\" (buffer-substring-no-properties 1 (point-max))) \"none\") nil \"$1\") (kill-emacs)) 200)"
+  printf '%s' "(progn (load \"$here/test/startup-checks.el\" nil t) (add-hook 'emacs-startup-hook (lambda () (bf-test-startup-report \"$1\")) 200))"
 }
 
 for channel in $channels; do

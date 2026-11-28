@@ -1,0 +1,117 @@
+;;; bf-config-leader.el --- SPC leader key -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; One keymap reaches every command: SPC in normal, visual and motion
+;; states, M-SPC in insert and Emacs states.  which-key shows the
+;; labels.  The layout follows Doom Emacs.
+
+;;; Code:
+
+(require 'evil)
+(require 'bf-config-core)
+
+;; Plain quotes: many commands come from packages that load later.
+
+(defvar-keymap bf-config-leader-file-map
+  :doc "Leader keys for files."
+  "f" 'find-file
+  "r" 'consult-recent-file
+  "s" 'save-buffer
+  "S" 'write-file
+  "R" 'rename-visited-file)
+
+(defvar-keymap bf-config-leader-buffer-map
+  :doc "Leader keys for buffers."
+  "b" 'consult-buffer
+  "k" 'kill-current-buffer
+  "i" 'ibuffer
+  "r" 'revert-buffer
+  "n" 'next-buffer
+  "p" 'previous-buffer)
+
+(defvar-keymap bf-config-leader-project-map
+  :doc "Leader keys for projects."
+  "p" 'project-switch-project
+  "f" 'project-find-file
+  "b" 'consult-project-buffer
+  "s" 'consult-ripgrep
+  "d" 'project-dired
+  "c" 'project-compile
+  "k" 'project-kill-buffers)
+
+(defvar-keymap bf-config-leader-search-map
+  :doc "Leader keys for searching."
+  "s" 'consult-line
+  "p" 'consult-ripgrep
+  "i" 'consult-imenu
+  "u" 'vundo)
+
+(defvar-keymap bf-config-leader-window-map
+  :doc "Leader keys for windows, on top of evil's window keys."
+  :parent evil-window-map
+  "a" 'ace-window
+  "u" 'winner-undo
+  "U" 'winner-redo)
+
+(defvar-keymap bf-config-leader-workspace-map
+  :doc "Leader keys for perspective workspaces."
+  "TAB" 'persp-switch
+  "n" 'persp-next
+  "p" 'persp-prev
+  "k" 'persp-kill
+  "r" 'persp-rename
+  "a" 'persp-add-buffer)
+
+(defvar-keymap bf-config-leader-toggle-map
+  :doc "Leader keys for toggles."
+  "l" 'display-line-numbers-mode
+  "w" 'visual-line-mode)
+
+(defvar-keymap bf-config-leader-quit-map
+  :doc "Leader keys for quitting."
+  "q" 'save-buffers-kill-terminal
+  "r" 'restart-emacs)
+
+(defvar-keymap bf-config-leader-map
+  :doc "Leader keymap, reached with SPC or M-SPC."
+  "SPC" 'project-find-file
+  "." 'find-file
+  "," 'consult-buffer
+  ":" 'execute-extended-command
+  "u" 'universal-argument
+  "f" (cons "file" bf-config-leader-file-map)
+  "b" (cons "buffer" bf-config-leader-buffer-map)
+  "p" (cons "project" bf-config-leader-project-map)
+  "s" (cons "search" bf-config-leader-search-map)
+  "w" (cons "window" bf-config-leader-window-map)
+  "TAB" (cons "workspace" bf-config-leader-workspace-map)
+  "h" (cons "help" help-map)
+  "t" (cons "toggle" bf-config-leader-toggle-map)
+  "q" (cons "quit" bf-config-leader-quit-map))
+
+;; Major modes such as magit bind SPC themselves.  An evil intercept
+;; keymap takes precedence over every other keymap, so the leader wins.
+(defvar-keymap bf-config-leader-mode-map
+  :doc "Keymap of `bf-config-leader-mode'.")
+
+(define-minor-mode bf-config-leader-mode
+  "Reach `bf-config-leader-map' from every buffer."
+  :global t
+  :group 'bf-config
+  :keymap bf-config-leader-mode-map)
+
+(dolist (state '(normal visual motion insert emacs))
+  (evil-make-intercept-map
+   (evil-get-auxiliary-keymap bf-config-leader-mode-map state t t)
+   state))
+
+(evil-define-key '(normal visual motion) bf-config-leader-mode-map
+  (kbd "SPC") bf-config-leader-map)
+(evil-define-key '(insert emacs) bf-config-leader-mode-map
+  (kbd "M-SPC") bf-config-leader-map)
+
+(bf-config-leader-mode 1)
+
+(provide 'bf-config-leader)
+;;; bf-config-leader.el ends here

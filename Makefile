@@ -1,6 +1,6 @@
 EMACS   ?= emacs
 CONFIG  := $(abspath .)
-SOURCES := early-init.el init.el $(wildcard modules/*.el) $(wildcard user-lisp/*.el) $(wildcard bench/*.el)
+SOURCES := early-init.el init.el $(wildcard modules/*.el) $(wildcard user-lisp/*.el) $(wildcard bench/*.el) $(wildcard test/*.el)
 
 BENCH_DATA := $(CONFIG)/var/bench
 REPO       ?= $(CONFIG)

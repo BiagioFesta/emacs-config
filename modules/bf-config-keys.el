@@ -2,8 +2,8 @@
 
 ;;; Commentary:
 
-;; Vim emulation with evil and evil-collection, SPC as leader key in
-;; normal and visual states, and which-key to discover bindings.
+;; Vim emulation with evil and evil-collection, and which-key to
+;; discover bindings.  The SPC leader is in bf-config-leader.el.
 
 ;;; Code:
 
@@ -25,14 +25,14 @@
         evil-want-Y-yank-to-eol t
         evil-undo-system 'undo-redo)
   :config
-  (evil-set-leader '(normal visual) (kbd "SPC"))
-  ;; C-u scrolls, so the universal argument moves to the leader.
-  (evil-define-key '(normal visual) 'global (kbd "<leader>u") #'universal-argument)
   (evil-mode 1))
 
 (use-package evil-collection
   :ensure t
   :after evil
+  :init
+  ;; SPC is the leader everywhere, also in modes evil-collection covers.
+  (setq evil-collection-key-blacklist '("SPC"))
   :config
   (evil-collection-init))
 
