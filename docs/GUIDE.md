@@ -416,11 +416,12 @@ troubleshooting: [DEBUGGING.md](DEBUGGING.md).
 
 ---
 
-## Git: magit and diff-hl
+## Git: magit, forge and diff-hl
 
 | Package | What it does |
 |---|---|
 | [magit](https://magit.vc) | Git from Emacs: `SPC g g` opens the status of the project |
+| [forge](https://magit.vc/manual/forge/) | GitHub pull requests and issues inside magit: list, read, comment, create, check out |
 | [diff-hl](https://github.com/dgutov/diff-hl) | Marks added, changed and deleted lines in the fringe, and git status in dired |
 
 In the magit status buffer (Vim keys from evil-collection):
@@ -434,6 +435,36 @@ In the magit status buffer (Vim keys from evil-collection):
 | `?` | every command | `q` | close |
 
 Markers update when you save and after magit commands.
+
+**forge.** The status buffer lists the repository's open pull requests
+and issues, read from a local copy. Inside magit:
+
+| Key | Does |
+|---|---|
+| `@` | forge menu: fetch, list, create a pull request or issue, check out a PR |
+| `@ f f` | fetch pull requests and issues from GitHub (first time: adds the repo) |
+| `RET` on a PR or issue | read it; `C-c C-n` comment, `C-c C-c` to send |
+| `C-c C-o` | open the thing at point on GitHub |
+
+forge signs in through the [GitHub CLI](https://cli.github.com), `gh`:
+it asks `gh` for its token when needed and keeps it only in memory, so
+there is no separate token to create or renew. Once per machine, install
+`gh` (`brew install gh`, or your distribution's package), then:
+
+```bash
+gh auth login
+```
+
+```bash
+gh auth refresh -s user
+```
+
+```bash
+git config --global github.user YOUR-USER
+```
+
+forge's documentation asks for the `user` scope, which `gh` does not
+include by default; the second command adds it.
 
 ---
 
