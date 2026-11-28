@@ -38,6 +38,14 @@
 (evil-define-key '(normal motion) 'global
   "gD" #'xref-find-definitions-other-window)
 
+;; xref first: it asks the language server, and centres the line after
+;; the jump.  imenu, evil's default first choice, matches names only.
+(setopt evil-goto-definition-functions
+        '(evil-goto-definition-xref
+          evil-goto-definition-imenu
+          evil-goto-definition-semantic
+          evil-goto-definition-search))
+
 ;;;; LSP
 
 (use-package eglot

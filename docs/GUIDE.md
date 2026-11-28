@@ -278,7 +278,8 @@ eglot needs the server on `PATH`, for example `clangd`, `gopls`,
 one-line warning. A server stops when you close its last buffer.
 Inlay hints (types shown inline as overlays) are turned off.
 
-**Jumping.** `gd` opens a definition in this window; `C-o` jumps back.
+**Jumping.** `gd` opens a definition in this window, asking the language
+server first, with the line centred; `C-o` jumps back.
 `gD` opens it in the other window (split on the right if there is only
 one) and keeps the caller in view: explore from there with `gd` and
 `C-o`, which stay in that window. When there are several
