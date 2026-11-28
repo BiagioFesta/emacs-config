@@ -81,7 +81,7 @@ you can learn Vim as you go. Each one also works here, through evil.
 | `r` | rename symbol | | `X` | errors in the project | |
 | `f` | format buffer | | `n` / `p` | next / previous error | |
 | `o` | organize imports | | `l` | start the language server | |
-| `d` | go to definition | `gd` | `q` | stop the language server | |
+| `d` | go to definition | `gd`; `gD` in the other window | `q` | stop the language server | |
 | `D` | find references | | | documentation at point | `K` |
 | `i` | find implementation | | | jump back / forward | `C-o` / `C-i` |
 
@@ -270,7 +270,7 @@ Standard Emacs keys also use consult:
 | Tree-sitter | Every language uses its tree-sitter mode: faster highlighting and indentation. The first time you open a language, Emacs asks to install its grammar (it needs git and a C compiler); grammars go to `var/tree-sitter/` |
 | eglot | Language servers (LSP): completion, go to definition, rename, code actions. It starts by itself in C, C++, Go, Rust, Python, JavaScript, TypeScript and Lua, if the server is installed; elsewhere use `SPC c l` |
 | flymake | Shows errors and warnings from the language server, in the fringe and with `SPC c x` |
-| xref | Go to definition (`gd`, `SPC c d`) and find references (`SPC c D`), through eglot or, without a server, a text search with ripgrep (grep if `rg` is missing) |
+| xref | Go to definition (`gd`, `SPC c d`; `gD` in the other window) and find references (`SPC c D`), through eglot or, without a server, a text search with ripgrep (grep if `rg` is missing) |
 
 eglot needs the server on `PATH`, for example `clangd`, `gopls`,
 `rust-analyzer`, `pyright`, `typescript-language-server`,
@@ -278,8 +278,10 @@ eglot needs the server on `PATH`, for example `clangd`, `gopls`,
 one-line warning. A server stops when you close its last buffer.
 Inlay hints (types shown inline as overlays) are turned off.
 
-**Jumping.** A definition opens in the window that already shows its
-file, else in this one; `C-o` jumps back. When there are several
+**Jumping.** `gd` opens a definition in this window; `C-o` jumps back.
+`gD` opens it in the other window (split on the right if there is only
+one) and keeps the caller in view: explore from there with `gd` and
+`C-o`, which stay in that window. When there are several
 definitions or references, pick one in the minibuffer: type to narrow,
 and a preview follows after a short pause. `C-c C-e` turns the list into
 an `*xref*` buffer that stays open, where `e` edits every match at once.

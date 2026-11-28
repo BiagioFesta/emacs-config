@@ -10,6 +10,7 @@
 ;;; Code:
 
 (require 'bf-config-core)
+(require 'evil)
 
 ;;;; Tree-sitter
 
@@ -33,10 +34,9 @@
   (when (executable-find "rg")
     (setq xref-search-program 'ripgrep)))
 
-;; A jump goes to the window already showing its file, else this one.
-(add-to-list 'display-buffer-alist
-             '((category . xref-jump)
-               (display-buffer-reuse-window display-buffer-same-window)))
+;; gd stays in this window; gD keeps the caller in view.
+(evil-define-key '(normal motion) 'global
+  "gD" #'xref-find-definitions-other-window)
 
 ;;;; LSP
 

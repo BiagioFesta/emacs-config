@@ -28,22 +28,38 @@ Without a language server, references and `project-find-regexp` search
 with `grep`. ripgrep is faster on large trees and skips ignored files.
 It is not installed everywhere.
 
-Tested in batch Emacs:
-- `gd` went to the window already showing the definition's file, and
-  stayed in the current window when the file was not visible;
-- a single definition jumped directly;
-- several references went to `consult-xref`, found with ripgrep.
+A common flow is to explore a function while keeping its caller in
+view, to remember which arguments it passes. VS Code ("Open Definition
+to the Side"), Vim (`C-w ]`) and Neovim pickers (jump to a split) open
+the definition next to the caller. Emacs has
+`xref-find-definitions-other-window` (`C-x 4 .`), a chord.
+
+A first version of this layer routed `xref-jump` to a window already
+showing the file. With a definition window next to the caller, that
+rule broke the flow: exploring back into the caller's file moved the
+caller window (tested in batch Emacs).
+
+Tested in batch Emacs, with the caller in `a.el`: `gD` opened `b.el` on
+the right; `gd` deeper and `C-o` back stayed in that window; `gd` to a
+function in `a.el` also stayed there, and the caller did not move.
+Several references went to `consult-xref`, found with ripgrep.
 
 ## Decision
 
 - Show several definitions or references with `consult-xref`.
-- Route `xref-jump` to `display-buffer-reuse-window`, then
-  `display-buffer-same-window`.
+- `gd` jumps in the current window (Emacs and Vim default); no
+  `display-buffer-alist` rule for `xref-jump`.
+- `gD` opens the definition in the other window, splitting when there is
+  one window. Plain keys, no chord. It replaces Vim's rarely used "go to
+  global declaration".
 - Use ripgrep for xref searches when `rg` is on `PATH`, checked when xref
   loads.
 
 ## Consequences
 
-Picking a reference closes the list. To keep it, export it with
-`C-c C-e`. The popup rule for `*xref*` buffers still covers exported
-lists. Nothing runs at startup, and there is no recurring cost.
+The caller stays where it is while you explore in the other window.
+`gD` from the definition window goes back to the caller's window, so
+the habit is `gD` once, then `gd` inside. Picking a reference closes the
+list; to keep it, export it with `C-c C-e`. The popup rule for `*xref*`
+buffers still covers exported lists. Nothing runs at startup, and there
+is no recurring cost.

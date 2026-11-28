@@ -40,6 +40,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 - **Modules:** each module ends with `(provide 'bf-config-NAME)`.
 - **Options:** user-tunable settings are `defcustom`s in the `bf-config` group.
 - **Keys:** put user commands on the SPC leader (`modules/bf-config-leader.el`), in the Doom-style group that fits (`f` file, `b` buffer, `p` project, `s` search, `w` window, ...). Avoid new `C-c` chords.
+- **No modifier chords:** design every frequent action as a plain key sequence (evil keys such as `gD`, or `SPC` …), never only behind Ctrl, Meta or Super, to spare the pinky. Modifier keys may stay as a second binding.
 - **Packages:** configure them with `use-package`. Third-party packages declare `:ensure t` explicitly. Pin with `package-pinned-packages`, never `:pin`: it runs `package-initialize` at every startup, which parses all archive indexes (about 0.8 s).
 - **Comments:**
   - Comment only when the code cannot say it: invariants, non-obvious reasons, ordering constraints.
