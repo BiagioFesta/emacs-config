@@ -42,6 +42,8 @@ you can learn Vim as you go. Each one also works here, through evil.
 | `SPC ,` | Switch buffer | `:b name` |
 | `SPC :` | Run a command (`M-x`) | |
 | `SPC u` | Universal argument (`C-u` scrolls in evil) | |
+| `SPC a` | Actions on the thing at point (embark) | |
+| `SPC A` | Default action on the thing at point | |
 
 | `SPC f` file | | Vim | `SPC b` buffer | | Vim |
 |---|---|---|---|---|---|
@@ -173,6 +175,34 @@ Previews of files (recent files, grep, bookmarks) wait for a short pause.
 | `C-SPC` | add a separator, to match several words in any order (orderless) |
 
 Dictionary words are not offered in text buffers.
+
+### Acting on things: embark
+
+[embark](https://github.com/oantolin/embark) opens a menu of actions for
+the candidate under the cursor in the minibuffer, or for the thing at
+point in a buffer (a file name, a URL, a symbol, a region).
+
+| Key | Does |
+|---|---|
+| `C-;` (or `SPC a` in a buffer) | action menu: press the action's key, or `C-h` to search them |
+| `C-M-;` (or `SPC A`) | run the default action at once |
+| `C-c C-e` in the minibuffer | export the whole list to a buffer |
+
+Export turns a list into the buffer that fits it: files into dired, buffers
+into ibuffer, `consult-ripgrep` matches into a grep buffer, `consult-line`
+matches into occur.
+
+**Change many files at once:**
+
+1. `SPC s p`: search the project, for example `old_name`.
+2. `C-c C-e`: export the matches to a grep buffer.
+3. `i`: edit the results (Emacs 31's `grep-edit-mode`). Use any evil
+   command, for example `:%s/old_name/new_name/g`.
+4. `C-c C-c`: finish. The files are changed in their buffers.
+5. `:wa` or `SPC f s` in each buffer: save them.
+
+The same works for `consult-line` (`SPC s s`): export with `C-c C-e`,
+then `i` in the occur buffer, and `C-c C-c` to finish.
 
 Standard Emacs keys also use consult:
 

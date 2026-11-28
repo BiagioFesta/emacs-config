@@ -5,7 +5,8 @@
 ;; vertico shows candidates, orderless matches space-separated words in
 ;; any order, marginalia annotates candidates, and consult adds search
 ;; and navigation commands.  In buffers, corfu pops up candidates while
-;; typing, and cape adds file, keyword and word sources.
+;; typing, and cape adds file, keyword and word sources.  embark acts on
+;; the candidate or the thing at point.
 
 ;;; Code:
 
@@ -71,6 +72,19 @@
   (add-hook 'completion-at-point-functions #'cape-dabbrev)
   (add-hook 'completion-at-point-functions #'cape-keyword)
   (add-hook 'completion-at-point-functions #'cape-file))
+
+;;;; Actions
+
+(use-package embark
+  :ensure t
+  :bind (("C-;" . embark-act)
+         ("C-M-;" . embark-dwim)
+         :map minibuffer-local-map
+         ("C-c C-e" . embark-export)))
+
+(use-package embark-consult
+  :ensure t
+  :after (embark consult))
 
 (provide 'bf-config-completion)
 ;;; bf-config-completion.el ends here

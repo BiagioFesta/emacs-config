@@ -116,6 +116,8 @@
   "," 'consult-buffer
   ":" 'execute-extended-command
   "u" 'universal-argument
+  "a" 'embark-act
+  "A" 'embark-dwim
   "f" (cons "file" bf-config-leader-file-map)
   "b" (cons "buffer" bf-config-leader-buffer-map)
   "p" (cons "project" bf-config-leader-project-map)
