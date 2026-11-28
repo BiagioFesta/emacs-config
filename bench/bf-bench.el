@@ -5,7 +5,7 @@
 ;; Scenarios run inside a real interactive session by bench/run, which
 ;; passes parameters through the environment:
 ;;
-;;   BF_BENCH_SCENARIO  startup | open-files | scroll | type | long-line
+;;   BF_BENCH_SCENARIO  startup | open-files | scroll | type | move | long-line
 ;;   BF_BENCH_ARG       scenario argument (directory or file)
 ;;   BF_BENCH_SETUP     elisp evaluated before the scenario (the variant)
 ;;   BF_BENCH_OUT       file receiving one line: SECONDS GCS GC-SECONDS
@@ -87,6 +87,16 @@ The buffer is never saved."
               (redisplay t)))
       (set-buffer-modified-p nil))))
 
+(defun bf-bench-move (file)
+  "Time moving down 300 lines of FILE as commands, redisplaying each.
+Running real commands also runs `pre-command-hook' and
+`post-command-hook', which direct function calls would skip."
+  (bf-bench--visit file)
+  (bf-bench--time
+   (dotimes (_ 300)
+     (execute-kbd-macro (kbd "C-n"))
+     (redisplay t))))
+
 (defun bf-bench-long-line (file)
   "Time moving across the first, very long, line of FILE."
   (bf-bench--visit file)
@@ -106,6 +116,7 @@ The buffer is never saved."
       ("open-files" (bf-bench-open-files arg))
       ("scroll" (bf-bench-scroll arg))
       ("type" (bf-bench-type arg))
+      ("move" (bf-bench-move arg))
       ("long-line" (bf-bench-long-line arg))
       (other (error "Unknown scenario: %S" other)))))
 
