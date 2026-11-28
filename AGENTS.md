@@ -34,7 +34,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 - **File headers:** every file, including `local.el` and `local-preload.el`, has a `lexical-binding: t` cookie (Emacs 31 warns when it is missing), standard headers and `;;;;` outline sections.
 - **Modules:** each module ends with `(provide 'bf-config-NAME)`.
 - **Options:** user-tunable settings are `defcustom`s in the `bf-config` group.
-- **Packages:** configure them with `use-package`. Third-party packages declare `:ensure t` explicitly.
+- **Packages:** configure them with `use-package`. Third-party packages declare `:ensure t` explicitly. Pin with `package-pinned-packages`, never `:pin`: it runs `package-initialize` at every startup, which parses all archive indexes (about 0.8 s).
 - **Comments:**
   - Comment only when the code cannot say it: invariants, non-obvious reasons, ordering constraints.
   - Never restate what the code does.
