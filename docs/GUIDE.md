@@ -118,8 +118,8 @@ After any `SPC d` step, `n`, `s`, `o`, `c` repeat without the leader
 | `SPC h` help | | `SPC t` toggle | | `SPC q` quit | | Vim |
 |---|---|---|---|---|---|---|
 | `f` | function | `l` | line numbers | `q` | quit Emacs | `:qa` |
-| `v` | variable | `w` | line wrap | `r` | restart Emacs | |
-| `k` | key | | | | | |
+| `v` | variable | `h` | current-line highlight | `r` | restart Emacs | |
+| `k` | key | `w` | line wrap | | | |
 | `m` | current modes | | | | | |
 
 `SPC h` is Emacs's full help menu (`C-h`).
@@ -331,7 +331,7 @@ perspective also has its own prefix, `C-c M-p`.
 | Feature | What you get |
 |---|---|
 | Theme | modus-vivendi-tinted: dark, high contrast |
-| Line numbers | Relative, in code and text, with the current line highlighted |
+| Line numbers | Relative, in code and text, with the current line highlighted. The highlight hides while a visual selection is shown |
 | Mode line | Minor modes folded into ` …` |
 | History | Minibuffer history, cursor position per file and recent files survive restarts |
 | Auto-revert | Buffers follow changes on disk (git checkout, formatters) |

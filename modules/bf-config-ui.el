@@ -62,5 +62,25 @@ no frame to check it against, so it uses FONT as given."
 (use-package hl-line
   :hook ((prog-mode text-mode conf-mode) . hl-line-mode))
 
+;; The theme's selection and line colours are too close to tell apart,
+;; so the line highlight steps aside while a selection is shown.
+(defvar-local bf-config--hl-line-paused nil
+  "Non-nil when visual state turned `hl-line-mode' off in this buffer.")
+
+(defun bf-config--hl-line-pause ()
+  "Turn off `hl-line-mode' for the length of a visual selection."
+  (when hl-line-mode
+    (hl-line-mode -1)
+    (setq bf-config--hl-line-paused t)))
+
+(defun bf-config--hl-line-resume ()
+  "Turn `hl-line-mode' back on if visual state turned it off."
+  (when bf-config--hl-line-paused
+    (setq bf-config--hl-line-paused nil)
+    (hl-line-mode 1)))
+
+(add-hook 'evil-visual-state-entry-hook #'bf-config--hl-line-pause)
+(add-hook 'evil-visual-state-exit-hook #'bf-config--hl-line-resume)
+
 (provide 'bf-config-ui)
 ;;; bf-config-ui.el ends here

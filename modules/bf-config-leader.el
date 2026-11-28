@@ -122,6 +122,7 @@
 (defvar-keymap bf-config-leader-toggle-map
   :doc "Leader keys for toggles."
   "l" 'display-line-numbers-mode
+  "h" 'hl-line-mode
   "w" 'visual-line-mode)
 
 (defvar-keymap bf-config-leader-quit-map
