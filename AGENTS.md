@@ -21,7 +21,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 | `early-init.el` | Only what must run before packages and the first frame |
 | `init.el` | Thin loader: `require`s the modules in order |
 | `modules/bf-config-*.el` | Configuration, one feature per module |
-| `user-lisp/` | Personal commands and helpers. Emacs byte-compiles them and generates autoloads |
+| `user-lisp/` | Not used: when it exists, Emacs scans, compiles and loads its autoloads at every startup (about 23 ms). Put personal commands in `modules/` with an explicit `autoload` |
 | `templates.eld` | Text templates for tempel |
 | `var/` | State and caches (git-ignored) |
 | `local-preload.el` | Per-machine settings loaded before the modules (git-ignored) |
