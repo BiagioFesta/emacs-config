@@ -16,6 +16,7 @@
 (require 'bf-config-defaults)
 (require 'bf-config-ui)
 (require 'bf-config-keys)
+(require 'bf-config-completion)
 
 (bf-config-load-local-file bf-config-local-file)
 
