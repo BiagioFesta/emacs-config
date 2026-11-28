@@ -27,6 +27,16 @@
     "v" #'expreg-expand
     "V" #'expreg-contract))
 
+;; s jumps to any visible text: type a few characters, pause, then press
+;; the label.  It is an evil motion, so it works with operators (d s ...).
+;; Modes that bind s themselves (magit, dired) keep their own key.
+(use-package avy
+  :ensure t
+  :defer t
+  :init
+  (evil-define-key '(normal visual operator) 'global
+    "s" #'evil-avy-goto-char-timer))
+
 ;; Emacs 31 edits grep results in place, also those exported by embark.
 ;; `i' matches evil-collection's key for occur and wgrep.
 (use-package grep

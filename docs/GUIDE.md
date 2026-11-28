@@ -139,6 +139,7 @@ in special buffers like dired and help too
 | `Y` | copy to end of line |
 | `5j`, `12k` | jump using the relative line numbers |
 | `SPC s u` | undo history as a tree (vundo) |
+| `s` | jump: type a few characters, pause, then press the label shown on the target ([avy](https://github.com/abo-abo/avy)). Works after an operator: `d s` deletes up to and including the target. `cl` does what Vim's `s` did |
 | `v` in visual | grow the selection: word → expression → statement → block → function (expreg) |
 | `V` in visual | shrink it back one step (`V` in normal state is still line selection) |
 | `za` / `zc` / `zo` | toggle / close / open the fold at point |
