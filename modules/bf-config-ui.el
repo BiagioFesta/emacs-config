@@ -6,7 +6,42 @@
 
 ;;; Code:
 
+(require 'bf-config-core)
+
+;;;; Theme
+
 (load-theme 'modus-vivendi-tinted t)
+
+;;;; Font
+
+(defcustom bf-config-ui-font ""
+  "Default font, as a font name such as \"JetBrains Mono-14\".
+An empty string keeps the Emacs default.  Set it in
+`bf-config-local-preload-file'."
+  :type 'string
+  :group 'bf-config)
+
+(defun bf-config-ui-set-font (font)
+  "Use FONT for every graphical frame, unless FONT is empty.
+A font that is not installed is reported as a warning.  A daemon has
+no frame to check it against, so it uses FONT as given."
+  (interactive (list (read-string "Font (e.g. JetBrains Mono-14): ")))
+  (cond
+   ((string-empty-p font))
+   ((display-graphic-p)
+    (condition-case err
+        (progn
+          (set-face-attribute 'default nil :font font)
+          ;; Only a valid font may reach new frames: an invalid one
+          ;; makes `make-frame' fail.
+          (setf (alist-get 'font default-frame-alist) font))
+      (error (display-warning 'bf-config
+                              (format "Cannot use font %S: %s"
+                                      font (error-message-string err))))))
+   ((daemonp)
+    (setf (alist-get 'font default-frame-alist) font))))
+
+(bf-config-ui-set-font bf-config-ui-font)
 
 (provide 'bf-config-ui)
 ;;; bf-config-ui.el ends here
