@@ -5,7 +5,7 @@ SOURCES := early-init.el init.el $(wildcard modules/*.el) $(wildcard user-lisp/*
 BENCH_DATA := $(CONFIG)/var/bench
 REPO       ?= $(CONFIG)
 
-.PHONY: run tty check clean bench bench-data
+.PHONY: run tty check clean bench bench-data test-channels
 
 run:
 	$(EMACS) --init-directory=$(CONFIG) --debug-init
@@ -53,3 +53,7 @@ $(BENCH_DATA)/long-line.json:
 
 clean:
 	@find . -name '*.elc' -not -path './var/*' -delete
+
+# Installs and checks the packages on both channels in throwaway configs.
+test-channels:
+	@test/channels

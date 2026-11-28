@@ -26,6 +26,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 | `local-preload.el` | Per-machine settings loaded before the modules (git-ignored) |
 | `local.el` | Per-machine settings loaded after the modules (git-ignored) |
 | `bench/` | Benchmark harness (`bench/run`, `make bench`) |
+| `test/` | Tests (`test/channels`, `make test-channels`) |
 | `docs/adr/` | Architecture decision records |
 
 ## Code style
@@ -50,6 +51,12 @@ The config is optimised for speed, large codebases and large files. Every change
 - **Back every performance claim** with several authoritative sources, and with a local benchmark (`bench/run`) where possible. Record the numbers in the commit message, never in code comments.
 - **Defer loading:** use `:hook`, `:commands`, `:defer` or autoloads. Nothing loads at startup unless it is needed at startup.
 - **Watch startup time and GC count** (reported on every start). A regression needs a reason.
+
+## Testing
+
+- **Test every package change on both package channels**, `edge` and `stable`, with `make test-channels`. The channels install different versions of the same package: evil's `stable` version is older than Emacs 30 and gives warnings that `edge` does not show.
+- For each channel it installs the packages in a throwaway config, reports versions and install warnings, byte-compiles the configuration, and starts Emacs in the terminal and the GUI.
+- Never test by installing into the real `var/elpa`: MELPA installs need the user's review.
 
 ## Workflow
 

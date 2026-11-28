@@ -1,0 +1,111 @@
+#!/bin/sh
+# Usage: test/channels [CHANNEL...]      (default: edge stable)
+#   TIMEOUT=S   seconds allowed per step (default 600)
+#
+# For each package channel, in a throwaway config:
+#   1. install the packages (MELPA review off, in the copy only);
+#   2. byte-compile the configuration against them;
+#   3. start Emacs in the terminal, and in the GUI on macOS;
+# then report package versions and every warning.  Exits non-zero when
+# the compile check fails or a startup shows warnings.  Compile warnings
+# from package code are reported but do not fail the run.
+
+set -eu
+
+here=$(cd "$(dirname "$0")/.." && pwd)
+timeout=${TIMEOUT:-600}
+channels=${*:-edge stable}
+status=0
+
+# Run "$@" with a timeout, reading from a pipe that never delivers EOF.
+with_timeout_and_open_stdin() {
+  perl -e '
+    my $timeout = shift;
+    pipe(my $r, my $w) or die;
+    if (!fork) { close $r; my $p = getppid; sleep 1 while getppid == $p; exit }
+    close $w;
+    open STDIN, "<&", $r or die;
+    alarm $timeout;
+    exec @ARGV or die;
+  ' "$@"
+}
+
+# Emacs expression writing the startup warnings, or "none", to FILE.
+# Loading every package first runs the configuration deferred until a
+# package loads; use-package reports its errors as warnings.
+startup_report() {
+  printf '%s' "(add-hook 'emacs-startup-hook (lambda () (dolist (p package-activated-list) (with-demoted-errors \"Loading %S\" (require p nil t))) (write-region (if (get-buffer \"*Warnings*\") (with-current-buffer \"*Warnings*\" (buffer-substring-no-properties 1 (point-max))) \"none\") nil \"$1\") (kill-emacs)) 200)"
+}
+
+for channel in $channels; do
+  dir=$(mktemp -d)
+  trap 'rm -rf "$dir"' EXIT
+  (cd "$here" && rsync -a --exclude "*.elc" early-init.el init.el modules "$dir/")
+  [ -d "$here/user-lisp" ] && cp -R "$here/user-lisp" "$dir/"
+  cat >"$dir/local-preload.el" <<EOF
+;;; local-preload.el --- channel test -*- lexical-binding: t; -*-
+(setq bf-config-package-channel '$channel)
+(with-eval-after-load 'bf-config-packages
+  (setq package-review-policy nil))
+EOF
+
+  echo "== $channel"
+
+  with_timeout_and_open_stdin "$timeout" \
+    emacs --batch --eval "(setq user-emacs-directory \"$dir/\")" \
+      -l "$dir/early-init.el" --eval '(package-activate-all)' \
+      -l "$dir/init.el" >"$dir/install.log" 2>&1 || true
+  emacs --batch --eval "(setq user-emacs-directory \"$dir/\")" \
+    -l "$dir/early-init.el" --eval '(package-activate-all)' \
+    --eval '(package-load-all-descriptors)' \
+    --eval '(dolist (p (sort (mapcar (function car) package-alist) (function string<)))
+              (princ (format "   %-22s %s\n" p
+                             (package-version-join
+                              (package-desc-version (cadr (assq p package-alist)))))))' 2>/dev/null
+  warnings=$(grep -ciE 'warning|error' "$dir/install.log" || true)
+  echo "   install: $warnings warning/error lines in package code"
+  grep -iE 'warning|error' "$dir/install.log" | sort -u | head -15 | sed 's/^/     /'
+
+  if (cd "$here" && emacs -Q --batch -L modules -L user-lisp \
+        --eval "(setq user-emacs-directory \"$dir/\")" -l early-init.el \
+        --eval '(package-activate-all)' \
+        --eval '(setq use-package-ensure-function (quote ignore))' \
+        --eval '(setq byte-compile-dest-file-function (lambda (f) (concat (make-temp-name "/tmp/bf-check-") ".elc")))' \
+        --eval '(setq byte-compile-error-on-warn t)' \
+        -f batch-byte-compile early-init.el init.el modules/*.el \
+        </dev/null >"$dir/check.log" 2>&1); then
+    echo "   check: ok"
+  else
+    echo "   check: FAILED"; sed 's/^/     /' "$dir/check.log" | head -10; status=1
+  fi
+  rm -f /tmp/bf-check-*.elc
+
+  TERM=vt100 with_timeout_and_open_stdin 120 \
+    script -q /dev/null emacs -nw --init-directory="$dir" \
+      --eval "$(startup_report "$dir/tty.txt")" >/dev/null 2>&1 || true
+  if [ "$(cat "$dir/tty.txt" 2>/dev/null)" = "none" ]; then
+    echo "   terminal startup: no warnings"
+  else
+    echo "   terminal startup: WARNINGS"; sed 's/^/     /' "$dir/tty.txt" 2>/dev/null | head -10; status=1
+  fi
+
+  if [ -d /Applications/Emacs.app ]; then
+    open -n -W -a /Applications/Emacs.app --args --init-directory="$dir" \
+      --eval "$(startup_report "$dir/gui.txt")" &
+    pid=$!; ticks=0
+    while kill -0 "$pid" 2>/dev/null && [ "$ticks" -lt 600 ]; do sleep 0.2; ticks=$((ticks + 1)); done
+    pkill -f -- "--init-directory=$dir" 2>/dev/null || true
+    wait "$pid" 2>/dev/null || true
+    if [ "$(cat "$dir/gui.txt" 2>/dev/null)" = "none" ]; then
+      echo "   GUI startup: no warnings"
+    else
+      echo "   GUI startup: WARNINGS"; sed 's/^/     /' "$dir/gui.txt" 2>/dev/null | head -10; status=1
+    fi
+  fi
+
+  gpgconf --homedir "$dir/var/elpa/gnupg" --kill gpg-agent 2>/dev/null || true
+  rm -rf "$dir"
+  trap - EXIT
+done
+
+exit $status
