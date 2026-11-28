@@ -270,12 +270,19 @@ Standard Emacs keys also use consult:
 | Tree-sitter | Every language uses its tree-sitter mode: faster highlighting and indentation. The first time you open a language, Emacs asks to install its grammar (it needs git and a C compiler); grammars go to `var/tree-sitter/` |
 | eglot | Language servers (LSP): completion, go to definition, rename, code actions. It starts by itself in C, C++, Go, Rust, Python, JavaScript, TypeScript and Lua, if the server is installed; elsewhere use `SPC c l` |
 | flymake | Shows errors and warnings from the language server, in the fringe and with `SPC c x` |
+| xref | Go to definition (`gd`, `SPC c d`) and find references (`SPC c D`), through eglot or, without a server, a text search with ripgrep (grep if `rg` is missing) |
 
 eglot needs the server on `PATH`, for example `clangd`, `gopls`,
 `rust-analyzer`, `pyright`, `typescript-language-server`,
 `lua-language-server`. Without it, opening such a file shows a
 one-line warning. A server stops when you close its last buffer.
 Inlay hints (types shown inline as overlays) are turned off.
+
+**Jumping.** A definition opens in the window that already shows its
+file, else in this one; `C-o` jumps back. When there are several
+definitions or references, pick one in the minibuffer: type to narrow,
+and a preview follows after a short pause. `C-c C-e` turns the list into
+an `*xref*` buffer that stays open, where `e` edits every match at once.
 
 Formatting runs only when you ask (`SPC c f`). In files over a few MB,
 typing in a tree-sitter mode slows down: each key reparses the file.

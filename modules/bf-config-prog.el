@@ -4,7 +4,8 @@
 
 ;; Tree-sitter modes for every language, with grammars installed on
 ;; request into var/.  eglot starts by itself in the languages listed
-;; below; flymake shows its diagnostics.
+;; below; flymake shows its diagnostics.  Several cross-references
+;; are picked in the minibuffer with consult.
 
 ;;; Code:
 
@@ -21,6 +22,21 @@
 ;; No trailing slash: `file-writable-p' is nil for a missing "dir/", and
 ;; grammars would then go to user-emacs-directory.
 (setq treesit-extra-load-path (list (bf-config-var-file "tree-sitter")))
+
+;;;; Cross-references
+
+(use-package xref
+  :custom
+  (xref-show-xrefs-function #'consult-xref)
+  (xref-show-definitions-function #'consult-xref)
+  :config
+  (when (executable-find "rg")
+    (setq xref-search-program 'ripgrep)))
+
+;; A jump goes to the window already showing its file, else this one.
+(add-to-list 'display-buffer-alist
+             '((category . xref-jump)
+               (display-buffer-reuse-window display-buffer-same-window)))
 
 ;;;; LSP
 
