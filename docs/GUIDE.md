@@ -1,0 +1,179 @@
+# Using this Emacs
+
+A fast, minimal Emacs 31 setup with Vim keys. One key, **SPC**, opens
+every command. This page is the whole manual: keys first, then what
+each package does.
+
+---
+
+## Start
+
+| Step | How |
+|---|---|
+| Requirements | Emacs 31.1+. On macOS: `brew install --cask emacs-app` |
+| Try the config | `make run` (GUI) or `make tty` (terminal), without touching `~/.emacs.d` |
+| First start | Packages install by themselves. MELPA packages show a diff to review: accept it |
+| Per-machine settings | `local-preload.el` (before modules) and `local.el` (after), both git-ignored |
+
+Options for `local-preload.el`:
+
+| Option | Values | Default |
+|---|---|---|
+| `bf-config-package-channel` | `edge` (newest code, MELPA first) · `stable` (releases first) | `edge` |
+| `bf-config-ui-font` | a font such as `"JetBrains Mono-14"`; `""` keeps the Emacs default | `""` |
+
+Both files must start with `;;; -*- lexical-binding: t; -*-`.
+
+---
+
+## The leader: SPC
+
+Press **SPC** in normal, visual or motion state, **M-SPC** (Option-Space)
+in insert state. Wait a moment and a menu (which-key) shows what comes
+next.
+
+| Key | Does |
+|---|---|
+| `SPC SPC` | Find a file in the current project |
+| `SPC .` | Find a file |
+| `SPC ,` | Switch buffer |
+| `SPC :` | Run a command (`M-x`) |
+| `SPC u` | Universal argument (`C-u` scrolls in evil) |
+
+| `SPC f` file | | `SPC b` buffer | |
+|---|---|---|---|
+| `f` | find file | `b` | switch buffer |
+| `r` | recent files | `k` | kill buffer |
+| `s` | save | `i` | buffer list (ibuffer) |
+| `S` | save as | `r` | reload from disk |
+| `R` | rename file | `n` / `p` | next / previous buffer |
+
+| `SPC p` project | | `SPC s` search | |
+|---|---|---|---|
+| `p` | switch project | `s` | lines in this buffer |
+| `f` | find file | `p` | text in project (ripgrep) |
+| `b` | project buffers | `i` | jump to a definition (imenu) |
+| `s` | search (ripgrep) | `u` | undo history (vundo) |
+| `d` | project folder (dired) | | |
+| `c` | compile | | |
+| `k` | kill project buffers | | |
+
+| `SPC w` window | | `SPC TAB` workspace | |
+|---|---|---|---|
+| `h` `j` `k` `l` | move left/down/up/right | `TAB` | switch or create |
+| `s` / `v` | split below / right | `n` / `p` | next / previous |
+| `c` / `o` | close this / close others | `r` | rename |
+| `a` | jump to window by letter | `a` | add buffer |
+| `u` / `U` | undo / redo layout | `k` | kill workspace |
+
+| `SPC h` help | | `SPC t` toggle | | `SPC q` quit | |
+|---|---|---|---|---|---|
+| `f` | function | `l` | line numbers | `q` | quit Emacs |
+| `v` | variable | `w` | line wrap | `r` | restart Emacs |
+| `k` | key | | | | |
+| `m` | current modes | | | | |
+
+`SPC h` is Emacs's full help menu (`C-h`).
+
+---
+
+## Editing: evil
+
+Vim keys everywhere ([evil](https://github.com/emacs-evil/evil)), and
+in special buffers like dired and help too
+([evil-collection](https://github.com/emacs-evil/evil-collection)).
+
+| Key | Does |
+|---|---|
+| `u` / `C-r` | undo / redo |
+| `C-u` / `C-d` | scroll up / down half a page |
+| `Y` | copy to end of line |
+| `5j`, `12k` | jump using the relative line numbers |
+| `SPC s u` | undo history as a tree (vundo) |
+
+**vundo** shows the undo history as a tree:
+
+| Key | Does | Key | Does |
+|---|---|---|---|
+| `f` / `b` | forward / back in time | `a` / `e` | start / end of branch |
+| `n` / `p` | next / previous branch | `d` | diff with the current state |
+| `RET` | keep this state | `q` | quit |
+
+---
+
+## Finding things: vertico, orderless, marginalia, consult
+
+| Package | What it does |
+|---|---|
+| [vertico](https://github.com/minad/vertico) | Shows candidates as a vertical list |
+| [orderless](https://github.com/oantolin/orderless) | Type words in any order: `plugin handler` matches `kong/plugins/x/handler.lua` |
+| [marginalia](https://github.com/minad/marginalia) | Notes next to candidates: command docs, file sizes |
+| [consult](https://github.com/minad/consult) | Search and switch commands, with live preview |
+
+In the list:
+
+| Key | Does |
+|---|---|
+| `C-n` / `C-p` or arrows | next / previous candidate |
+| `RET` | choose |
+| `TAB` | copy the candidate into the input |
+| `M-RET` | use exactly what you typed |
+| `M-n` / `M-p` | input history |
+
+File names use prefix matching: `~/.e/i` then `TAB` expands paths.
+Previews of files (recent files, grep, bookmarks) wait for a short pause.
+
+Standard Emacs keys also use consult:
+
+| Key | Does |
+|---|---|
+| `C-x b` | switch buffer, with preview |
+| `C-x p b` | switch buffer in project |
+| `M-y` | paste from the kill ring |
+| `M-g g` / `M-g i` | go to line / jump to definition |
+| `M-s l` / `M-s r` | search lines / search project |
+
+---
+
+## Windows and workspaces
+
+| Feature | What it does |
+|---|---|
+| Popup window | Help, compile, grep and xref results open at the bottom. `q` closes it and kills the buffer |
+| Balanced splits | A new split resizes all windows in the row evenly |
+| winner | Undo window layout changes: `SPC w u` |
+| [ace-window](https://github.com/abo-abo/ace-window) | `M-o` or `SPC w a`, then a letter, jumps to that window |
+| [perspective](https://github.com/nex3/perspective-el) | Workspaces, each with its own buffers (`SPC TAB`). `SPC ,` only lists the current workspace's buffers |
+| Layout keys | `C-x w r` rotate, `C-x w f` flip, `C-x w t` transpose (Emacs 31) |
+
+perspective also has its own prefix, `C-c M-p`.
+
+---
+
+## Built in, already set up
+
+| Feature | What you get |
+|---|---|
+| Theme | modus-vivendi-tinted: dark, high contrast |
+| Line numbers | Relative, in code and text, with the current line highlighted |
+| Mode line | Minor modes folded into ` …` |
+| History | Minibuffer history, cursor position per file and recent files survive restarts |
+| Auto-revert | Buffers follow changes on disk (git checkout, formatters) |
+| Long lines | Very long lines (minified files) stay fast (`so-long`) |
+| editorconfig | Follows `.editorconfig` files |
+| Typing | Typing replaces the selection; `y`/`n` instead of `yes`/`no` |
+| No clutter | No backup, auto-save or lock files |
+| macOS dired | Folder listings are computed in Emacs, without `ls` |
+
+---
+
+## For developers
+
+| Command | Does |
+|---|---|
+| `make check` | Byte-compile everything; any warning fails |
+| `make test-channels` | Install and start the config on both package channels |
+| `make bench` | Startup, file-open and scroll benchmarks |
+
+Rules for changes: [AGENTS.md](../AGENTS.md). Decisions and their
+measurements: [docs/adr/](adr/).

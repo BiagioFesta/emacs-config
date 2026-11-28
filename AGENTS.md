@@ -27,6 +27,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 | `local.el` | Per-machine settings loaded after the modules (git-ignored) |
 | `bench/` | Benchmark harness (`bench/run`, `make bench`) |
 | `test/` | Tests (`test/channels`, `make test-channels`) |
+| `docs/GUIDE.md` | How to use this Emacs: keys and packages |
 | `docs/adr/` | Architecture decision records |
 
 ## Code style
@@ -35,6 +36,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 - **File headers:** every file, including `local.el` and `local-preload.el`, has a `lexical-binding: t` cookie (Emacs 31 warns when it is missing), standard headers and `;;;;` outline sections.
 - **Modules:** each module ends with `(provide 'bf-config-NAME)`.
 - **Options:** user-tunable settings are `defcustom`s in the `bf-config` group.
+- **Keys:** put user commands on the SPC leader (`modules/bf-config-leader.el`), in the Doom-style group that fits (`f` file, `b` buffer, `p` project, `s` search, `w` window, ...). Avoid new `C-c` chords.
 - **Packages:** configure them with `use-package`. Third-party packages declare `:ensure t` explicitly. Pin with `package-pinned-packages`, never `:pin`: it runs `package-initialize` at every startup, which parses all archive indexes (about 0.8 s).
 - **Comments:**
   - Comment only when the code cannot say it: invariants, non-obvious reasons, ordering constraints.
@@ -64,6 +66,7 @@ The config is optimised for speed, large codebases and large files. Every change
 - `make run` / `make tty` launch Emacs with this config, isolated from `~/.emacs.d`.
 - Build one layer at a time and test it in a running Emacs.
 - Record significant decisions, with their alternatives and evidence, as ADRs in `docs/adr/` (see ADR 0001). Keep this file to guidelines.
+- **Keep [docs/GUIDE.md](docs/GUIDE.md) up to date in the same commit** as any change users can see: a package, a key, an option, a behaviour. It stays short: one line per package, tables for keys.
 
 ## Commits
 
