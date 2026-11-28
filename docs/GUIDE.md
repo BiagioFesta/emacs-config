@@ -485,7 +485,7 @@ include by default; the second command adds it.
 | winner | Undo window layout changes: `SPC w u` |
 | [ace-window](https://github.com/abo-abo/ace-window) | `M-o` or `SPC w a`, then a letter, jumps to that window |
 | [perspective](https://github.com/nex3/perspective-el) | Workspaces, each with its own buffers (`SPC TAB`). `SPC ,` only lists the current workspace's buffers |
-| Layout keys | `C-x w r` rotate, `C-x w f` flip, `C-x w t` transpose (Emacs 31) |
+| Layout keys | Reshape all windows at once, keeping their buffers: `SPC w X` transpose (side by side ↔ stacked), `SPC w ]` / `SPC w [` rotate the layout 90° clockwise / anticlockwise, `SPC w F` / `SPC w V` flip left-right / top-down. Also on `C-x w t`, `C-x w r`, `C-x w f` (Emacs 31). Popups stay where they are |
 
 perspective also has its own prefix, `C-c M-p`.
 

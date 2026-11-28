@@ -128,7 +128,12 @@
   "U" 'winner-redo
   "`" 'popper-toggle
   "~" 'popper-cycle
-  "!" 'popper-toggle-type)
+  "!" 'popper-toggle-type
+  "X" 'window-layout-transpose
+  "]" 'window-layout-rotate-clockwise
+  "[" 'window-layout-rotate-anticlockwise
+  "F" 'window-layout-flip-leftright
+  "V" 'window-layout-flip-topdown)
 
 (defvar-keymap bf-config-leader-open-map
   :doc "Leader keys for opening tools."
