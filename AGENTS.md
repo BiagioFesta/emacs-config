@@ -65,6 +65,19 @@ The config is optimised for speed, large codebases and large files. Every change
 - For each channel it installs the packages in a throwaway config, reports versions and install warnings, byte-compiles the configuration, and starts Emacs in the terminal and the GUI.
 - Never test by installing into the real `var/elpa`: MELPA installs need the user's review.
 
+## Designing a change
+
+Every new layer, package, key or behaviour goes through these steps. The user decides at each choice.
+
+1. **Research.** Read authoritative sources: Emacs NEWS and manuals, package READMEs, maintainers' posts. Look at what reference configs do (Doom, Spacemacs, Prot, Emacs Solo, Bedrock) and how other editors solve the same need (Vim, Neovim, VS Code, JetBrains). Prefer recent sources and cite them.
+2. **Check what already exists:** Emacs built-ins, evil and evil-collection, and this config. Many needs are one key away from a built-in command.
+3. **Propose options, not one answer.** For each option give a concrete workflow example (the keys the user would press, step by step), pros and cons (cost, maintenance, keys, fit with evil), and a recommendation. Draw diagrams when windows, layout or a flow are involved.
+4. **Let the user try before choosing**, whenever the choice is about look or feel (themes, popups, peek styles, key layouts):
+   - build a standalone, isolated config with every variant and a plain key to cycle through them (for example `F5`), so the user can try them in a real Emacs;
+   - install its packages only in a throwaway directory, never in `var/elpa`;
+   - when a live trial is not practical, show screenshots or mockups.
+5. **Ask, then build** the chosen option as one layer: test it, measure it and document it (see Performance, Testing and Workflow).
+
 ## Workflow
 
 - `make check` byte-compiles everything and fails on any warning. It must pass before a commit.
