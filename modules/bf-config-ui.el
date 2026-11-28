@@ -49,5 +49,18 @@ no frame to check it against, so it uses FONT as given."
   :custom
   (mode-line-collapse-minor-modes t))
 
+;;;; Navigation aids
+
+;; Both add ~1.5 ms to every cursor movement, so they are limited to
+;; buffers where line-based jumps are useful.
+(use-package display-line-numbers
+  :custom
+  (display-line-numbers-type 'relative)
+  (display-line-numbers-width-start t)
+  :hook ((prog-mode text-mode conf-mode) . display-line-numbers-mode))
+
+(use-package hl-line
+  :hook ((prog-mode text-mode conf-mode) . hl-line-mode))
+
 (provide 'bf-config-ui)
 ;;; bf-config-ui.el ends here
