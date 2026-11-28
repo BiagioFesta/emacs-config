@@ -15,6 +15,7 @@
 (when bf-config-darwin-p (require 'bf-config-darwin))
 (require 'bf-config-defaults)
 (require 'bf-config-ui)
+(require 'bf-config-keys)
 
 (bf-config-load-local-file bf-config-local-file)
 
