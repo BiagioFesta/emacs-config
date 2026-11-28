@@ -58,6 +58,14 @@ next.
 | `c` | compile | | |
 | `k` | kill project buffers | | |
 
+| `SPC g` git | | | |
+|---|---|---|---|
+| `g` | status (magit) | `n` / `p` | next / previous change |
+| `d` | all git commands | `r` | undo this change |
+| `f` | commands for this file | `s` | stage this change |
+| `b` | blame | | |
+| `l` | log of this file | | |
+
 | `SPC w` window | | `SPC TAB` workspace | |
 |---|---|---|---|
 | `h` `j` `k` `l` | move left/down/up/right | `TAB` | switch or create |
@@ -132,6 +140,27 @@ Standard Emacs keys also use consult:
 | `M-y` | paste from the kill ring |
 | `M-g g` / `M-g i` | go to line / jump to definition |
 | `M-s l` / `M-s r` | search lines / search project |
+
+---
+
+## Git: magit and diff-hl
+
+| Package | What it does |
+|---|---|
+| [magit](https://magit.vc) | Git from Emacs: `SPC g g` opens the status of the project |
+| [diff-hl](https://github.com/dgutov/diff-hl) | Marks added, changed and deleted lines in the fringe, and git status in dired |
+
+In the magit status buffer (Vim keys from evil-collection):
+
+| Key | Does | Key | Does |
+|---|---|---|---|
+| `s` / `u` | stage / unstage | `c c` | commit (`C-c C-c` to finish) |
+| `TAB` | show / hide a section | `P p` | push |
+| `RET` | open the file at that line | `F p` | pull |
+| `x` | discard | `b b` | switch branch |
+| `?` | every command | `q` | close |
+
+Markers update when you save and after magit commands.
 
 ---
 

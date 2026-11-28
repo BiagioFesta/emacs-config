@@ -47,6 +47,18 @@
   "i" 'consult-imenu
   "u" 'vundo)
 
+(defvar-keymap bf-config-leader-git-map
+  :doc "Leader keys for git."
+  "g" 'magit-status
+  "d" 'magit-dispatch
+  "f" 'magit-file-dispatch
+  "b" 'magit-blame-addition
+  "l" 'magit-log-buffer-file
+  "n" 'diff-hl-next-hunk
+  "p" 'diff-hl-previous-hunk
+  "r" 'diff-hl-revert-hunk
+  "s" 'diff-hl-stage-current-hunk)
+
 (defvar-keymap bf-config-leader-window-map
   :doc "Leader keys for windows, on top of evil's window keys."
   :parent evil-window-map
@@ -84,6 +96,7 @@
   "b" (cons "buffer" bf-config-leader-buffer-map)
   "p" (cons "project" bf-config-leader-project-map)
   "s" (cons "search" bf-config-leader-search-map)
+  "g" (cons "git" bf-config-leader-git-map)
   "w" (cons "window" bf-config-leader-window-map)
   "TAB" (cons "workspace" bf-config-leader-workspace-map)
   "h" (cons "help" help-map)
