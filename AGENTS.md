@@ -30,6 +30,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 | `test/` | Tests (`test/channels`, `make test-channels`) |
 | `docs/GUIDE.md` | How to use this Emacs: keys and packages |
 | `docs/DEBUGGING.md` | Debugger setup per language and OS |
+| `docs/CODING-AGENTS.md` | What to install for each coding agent |
 | `docs/adr/` | Architecture decision records |
 
 ## Code style

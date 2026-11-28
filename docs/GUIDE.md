@@ -64,6 +64,17 @@ you can learn Vim as you go. Each one also works here, through evil.
 | `c` | compile | `:make` | | | |
 | `k` | kill project buffers | | | | |
 
+| `SPC l` agent | | | |
+|---|---|---|---|
+| `l` | open the project's agent, or start one | `k` | interrupt the agent (in its buffer) |
+| `n` | new agent | `m` / `M` | change model / mode |
+| `w` | new agent in a new git worktree | `f` | send this file |
+| `t` | show / hide the agent | `u` | usage and cost |
+| `b` | switch to another agent | `p` | jump to the permission request |
+| `r` | resume a past session | `y` | copy the agent's last answer |
+| `F` | fork this session | `?` | all agent commands |
+| `c` | write a long prompt in its own buffer | `W` / `x` | switch to / delete a worktree |
+
 | `SPC c` code | | Vim | | | Vim |
 |---|---|---|---|---|---|
 | `a` | code actions (fixes) | | `x` | errors in this buffer | |
@@ -285,6 +296,104 @@ needs `harper-ls` on `PATH` (`brew install harper`).
 | `SPC c n` / `SPC c p` | next / previous problem |
 | `SPC c x` | all problems in this buffer |
 | `TAB` | complete the word from the dictionary |
+
+---
+
+## Coding agents: agent-shell
+
+[agent-shell](https://github.com/xenodium/agent-shell) runs Claude Code,
+OpenCode, Codex and other coding agents in an Emacs buffer. `SPC l l`
+offers only the agents installed on this machine; see
+[CODING-AGENTS.md](CODING-AGENTS.md) for what to install. Each agent uses
+its own settings and login, as in a terminal.
+
+Starting in a project with past sessions asks whether to resume one or
+start fresh. Proposed edits open as a diff to accept or reject. The header
+shows how full the context is and the session's cost; a summary follows
+each turn. No transcripts are saved: each agent keeps its own history.
+agent-shell's files, worktrees included, go under `var/agent-shell/`,
+never into the project.
+
+### Getting around
+
+An agent buffer opens in **insert state**, on the prompt. There `SPC` types
+a space: the leader is **`M-SPC`**, or press `ESC` first. Vim-style keys
+come from [evil-collection](https://github.com/emacs-evil/evil-collection)'s
+agent-shell module, plus a few fixes in this config.
+
+**Between your code and the agent**
+
+| Key | Does |
+|---|---|
+| `SPC l l` | go to the project's agent (starts one if none) |
+| `SPC l t` | show / hide the agent in this window; hiding brings back the code |
+| `SPC b p` / `C-^` | back to the previous buffer (your code) |
+| `SPC w v` then `SPC l l` | code and agent side by side |
+| `SPC w w` / `SPC w h` `SPC w l` | move between the two windows |
+| `SPC l b` | switch to another agent (another project or task) |
+| `SPC TAB TAB` | switch task: each `SPC l w` worktree has its own workspace |
+
+**Writing and sending**
+
+| Key | State | Does |
+|---|---|---|
+| `RET` | insert | new line in the prompt |
+| `RET` | normal | send; while the agent works, the prompt is queued |
+| `RET` on a link or heading | any | open the link / fold the heading, never send |
+| `M-RET` | any | steer: send into the running turn (Claude Code, Codex) |
+| `C-c C-c`, or `gx` | any / normal | interrupt the agent (asks first) |
+| `SPC l c`, `gc` or `C-c C-o` | | write a long prompt in a compose buffer (opens in insert) |
+| `C-c C-c`, or `ZZ` / `:w` | compose | send it; `C-c C-k` or `ZQ` / `:q` cancels |
+| `M-p` / `M-n` (`M-k` / `M-j` in normal) | compose | older / newer prompts |
+| `gv` / `gm`, or `C-c C-v` / `C-c C-m` | normal / any | change model / mode; `C-<tab>` or `gs` cycles the mode |
+| `gF` / `gr` / `gR` | normal | fork / reload / restart the session |
+
+**Moving through the conversation** (normal state)
+
+| Key | Does |
+|---|---|
+| `[[` / `]]` | previous / next block: your prompt, answer, thought, tool call, usage |
+| `gk` / `gj` or `S-TAB` / `TAB` | previous / next item, buttons and links included |
+| `{` / `}` | previous / next paragraph |
+| `RET` on a heading or link | fold / unfold it, open the link; `C-u RET` folds the whole activity group |
+| `C-M-u` | up to the start of the item you are in |
+| `G` | the end: the live prompt |
+| `SPC s s` | search the conversation (consult-line) |
+| `SPC l y` | copy the agent's last answer |
+
+**Answering the agent**
+
+| Key | Does |
+|---|---|
+| `y` / `n` / `!` / `v` | normal state, while a request waits: allow once / reject / always allow / view the diff |
+| `SPC l p` | jump to the latest permission request |
+| its letter, or `RET` | on the request's buttons (shown on each) |
+| `gy` / `gn` / `q` / `gf` | in a diff: accept all / reject all / close / open the file |
+
+With no request waiting, `y` and `n` are Vim's yank and search-next.
+
+**The viewport** (`C-c C-o` or `go` in the agent with the cursor above the
+prompt; on the prompt it opens the compose buffer) shows one exchange at a
+time, in normal state:
+
+| Key | Does |
+|---|---|
+| `]]` / `[[` | next / previous exchange |
+| `gj` / `gk` or `TAB` / `S-TAB` | next / previous item |
+| `gr` / `gy` | reply / answer yes |
+| `g1` … `g9` | pick an option the agent offered |
+| `go` | back to the agent |
+| `RET`, `ZZ` | interrupt the agent |
+| `q` | hide the viewport |
+| `g?` | all viewport keys |
+
+**Closing**
+
+| Key | Does |
+|---|---|
+| `SPC l t` | hide the agent (it keeps working) |
+| `SPC b k` | kill it: the session ends, `SPC l r` resumes it later |
+| `SPC TAB k` | close a task's workspace; then `SPC l x` deletes its worktree |
 
 ---
 

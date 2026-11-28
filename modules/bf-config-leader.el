@@ -95,6 +95,27 @@
   "r" 'diff-hl-revert-hunk
   "s" 'diff-hl-stage-current-hunk)
 
+(defvar-keymap bf-config-leader-agent-map
+  :doc "Leader keys for coding agents (agent-shell)."
+  "l" 'agent-shell
+  "n" 'agent-shell-new-shell
+  "w" 'agent-shell-new-worktree-shell
+  "t" 'agent-shell-toggle
+  "b" 'agent-shell-switch-buffer
+  "p" 'agent-shell-jump-to-latest-permission-button-row
+  "y" 'agent-shell-copy-last-output
+  "r" 'agent-shell-resume-session
+  "F" 'agent-shell-fork
+  "c" 'agent-shell-prompt-compose
+  "f" 'agent-shell-send-file
+  "k" 'agent-shell-interrupt
+  "m" 'agent-shell-set-session-model
+  "M" 'agent-shell-set-session-mode
+  "u" 'agent-shell-show-usage
+  "?" 'agent-shell-help-menu
+  "W" 'vc-working-tree-switch-project
+  "x" 'vc-delete-working-tree)
+
 (defvar-keymap bf-config-leader-insert-map
   :doc "Leader keys for inserting text."
   "s" 'tempel-insert)
@@ -143,6 +164,7 @@
   "u" 'universal-argument
   "a" 'embark-act
   "A" 'embark-dwim
+  "l" (cons "agent" bf-config-leader-agent-map)
   "f" (cons "file" bf-config-leader-file-map)
   "b" (cons "buffer" bf-config-leader-buffer-map)
   "p" (cons "project" bf-config-leader-project-map)

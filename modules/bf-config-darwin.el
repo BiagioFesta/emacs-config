@@ -20,5 +20,17 @@
                 ((file-executable-p path)))
       (setf (plist-get (alist-get 'lldb-dap dape-configs) 'command) path))))
 
+;; The GUI runs AppleScript in-process; a terminal Emacs needs osascript.
+(declare-function ns-do-applescript "nsfns.m")
+(defun bf-config--agent-notify-macos (title body)
+  "Show a notification with TITLE and BODY in Notification Center."
+  (let ((script (format "display notification %S with title %S" body title)))
+    (if (eq initial-window-system 'ns)
+        (ns-do-applescript script)
+      (call-process "osascript" nil 0 nil "-e" script))))
+
+(defvar bf-config-agent-notify-function)
+(setq bf-config-agent-notify-function #'bf-config--agent-notify-macos)
+
 (provide 'bf-config-darwin)
 ;;; bf-config-darwin.el ends here

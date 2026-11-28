@@ -24,6 +24,7 @@
 (require 'bf-config-prog)
 (require 'bf-config-prose)
 (require 'bf-config-debug)
+(require 'bf-config-agents)
 (require 'bf-config-leader)
 
 (bf-config-load-local-file bf-config-local-file)
