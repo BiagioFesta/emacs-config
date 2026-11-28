@@ -90,12 +90,14 @@ The buffer is never saved."
 (defun bf-bench-move (file)
   "Time moving down 300 lines of FILE as commands, redisplaying each.
 Running real commands also runs `pre-command-hook' and
-`post-command-hook', which direct function calls would skip."
+`post-command-hook', which direct function calls would skip.
+The key is BF_BENCH_KEY, \"C-n\" by default (\"j\" for evil)."
   (bf-bench--visit file)
-  (bf-bench--time
-   (dotimes (_ 300)
-     (execute-kbd-macro (kbd "C-n"))
-     (redisplay t))))
+  (let ((key (kbd (or (bf-bench--env "BF_BENCH_KEY") "C-n"))))
+    (bf-bench--time
+     (dotimes (_ 300)
+       (execute-kbd-macro key)
+       (redisplay t)))))
 
 (defun bf-bench-long-line (file)
   "Time moving across the first, very long, line of FILE."

@@ -6,6 +6,7 @@
 #   EMACS_ARGS    extra Emacs arguments, e.g. -Q for a baseline
 #   PROFILE=FILE  write the CPU profiler call tree of the last run to FILE
 #   CONFIG_DIR=D  run against D, kept as is, instead of a throwaway copy
+#   KEY=K         key used by the move scenario (default C-n)
 #   GUI=1         run the macOS GUI app (EMACS_APP, default /Applications/Emacs.app)
 #
 # Runs Emacs in a pseudo-terminal so redisplay is real, against a
@@ -42,7 +43,7 @@ run_gui() {
   open -n -W -a "${EMACS_APP:-/Applications/Emacs.app}" \
     --env "BF_BENCH_SCENARIO=$scenario" --env "BF_BENCH_ARG=$arg" \
     --env "BF_BENCH_OUT=$out" --env "BF_BENCH_SETUP=${SETUP:-}" \
-    --env "BF_BENCH_PROFILE=${PROFILE:-}" \
+    --env "BF_BENCH_PROFILE=${PROFILE:-}" --env "BF_BENCH_KEY=${KEY:-}" \
     --args --init-directory="$config" ${EMACS_ARGS:-} -l "$here/bf-bench.el" \
     --eval "(add-hook 'emacs-startup-hook #'bf-bench-run 200)" &
   gui_pid=$!
@@ -77,7 +78,7 @@ while [ "$i" -lt "$runs" ]; do
     run_gui
   else
     BF_BENCH_SCENARIO=$scenario BF_BENCH_ARG=$arg BF_BENCH_OUT=$out \
-    BF_BENCH_SETUP=${SETUP:-} BF_BENCH_PROFILE=${PROFILE:-} TERM=vt100 \
+    BF_BENCH_SETUP=${SETUP:-} BF_BENCH_PROFILE=${PROFILE:-} BF_BENCH_KEY=${KEY:-} TERM=vt100 \
       with_timeout_and_open_stdin "${TIMEOUT:-60}" \
       script -q /dev/null emacs -nw --init-directory="$config" ${EMACS_ARGS:-} \
         -l "$here/bf-bench.el" \
