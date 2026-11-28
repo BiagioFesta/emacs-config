@@ -51,6 +51,7 @@ The config is optimised for speed, large codebases and large files. Every change
 - **Weigh each setting's cost** in memory, CPU (redisplay, timers, hooks) and filesystem (stat calls, file watchers, disk writes).
 - **Ask before enabling anything with a recurring cost.** Timers, idle work, `post-command-hook`/`after-change-functions` hooks, file watchers and periodic disk writes (for example, auto-save) all count.
 - **Back every performance claim** with several authoritative sources, and with a local benchmark (`bench/run`) where possible. Record the numbers in the commit message, never in code comments.
+- **Compare like with like:** build every benchmark variant the same way (same copy method, same caches) and interleave their runs. Variants built differently have produced false differences of 8–80 ms. Copy with `rsync -a`, never `cp -R`: new file times make `load-prefer-newer` load `.el` sources instead of `.elc`.
 - **Defer loading:** use `:hook`, `:commands`, `:defer` or autoloads. Nothing loads at startup unless it is needed at startup.
 - **Watch startup time and GC count** (reported on every start). A regression needs a reason.
 
