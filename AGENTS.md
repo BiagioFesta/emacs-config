@@ -28,6 +28,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 | `bench/` | Benchmark harness (`bench/run`, `make bench`) |
 | `test/` | Tests (`test/channels`, `make test-channels`) |
 | `docs/GUIDE.md` | How to use this Emacs: keys and packages |
+| `docs/DEBUGGING.md` | Debugger setup per language and OS |
 | `docs/adr/` | Architecture decision records |
 
 ## Code style

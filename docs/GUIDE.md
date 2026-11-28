@@ -284,6 +284,9 @@ the bottom, and values appear next to the code while stopped.
 | Go | `dlv` (`brew install delve`) |
 | Python | `debugpy` in the project's virtualenv (`pip install debugpy`) |
 
+Install steps for macOS and Linux, Rust and Lua setups, and
+troubleshooting: [DEBUGGING.md](DEBUGGING.md).
+
 ---
 
 ## Git: magit and diff-hl
