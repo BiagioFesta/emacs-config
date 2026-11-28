@@ -126,6 +126,10 @@ in special buffers like dired and help too
 | `Y` | copy to end of line |
 | `5j`, `12k` | jump using the relative line numbers |
 | `SPC s u` | undo history as a tree (vundo) |
+| `v` in visual | grow the selection: word → expression → statement → block → function (expreg) |
+| `V` in visual | shrink it back one step (`V` in normal state is still line selection) |
+| `za` / `zc` / `zo` | toggle / close / open the fold at point |
+| `zm` / `zr` | close / open all folds (slow in files over a few hundred KB) |
 
 **vundo** shows the undo history as a tree:
 
