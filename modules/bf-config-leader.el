@@ -63,6 +63,26 @@
   "p" 'flymake-goto-prev-error
   "q" 'eglot-shutdown)
 
+(defvar-keymap bf-config-leader-debug-map
+  :doc "Leader keys for debugging, matching dape's own keys."
+  "d" 'dape
+  "b" 'dape-breakpoint-toggle
+  "B" 'dape-breakpoint-remove-all
+  "l" 'dape-breakpoint-log
+  "e" 'dape-breakpoint-expression
+  "c" 'dape-continue
+  "n" 'dape-next
+  "s" 'dape-step-in
+  "o" 'dape-step-out
+  "u" 'dape-until
+  "r" 'dape-restart
+  "p" 'dape-pause
+  "q" 'dape-quit
+  "x" 'dape-evaluate-expression
+  "w" 'dape-watch-dwim
+  "i" 'dape-info
+  "R" 'dape-repl)
+
 (defvar-keymap bf-config-leader-git-map
   :doc "Leader keys for git."
   "g" 'magit-status
@@ -123,6 +143,7 @@
   "p" (cons "project" bf-config-leader-project-map)
   "s" (cons "search" bf-config-leader-search-map)
   "c" (cons "code" bf-config-leader-code-map)
+  "d" (cons "debug" bf-config-leader-debug-map)
   "g" (cons "git" bf-config-leader-git-map)
   "w" (cons "window" bf-config-leader-window-map)
   "o" (cons "open" bf-config-leader-open-map)

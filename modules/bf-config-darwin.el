@@ -12,5 +12,13 @@
   :custom
   (ls-lisp-use-insert-directory-program nil))
 
+;; Xcode ships lldb-dap outside PATH; find it once, when dape loads.
+(defvar dape-configs)
+(with-eval-after-load 'dape
+  (unless (executable-find "lldb-dap")
+    (when-let* ((path (car (process-lines-ignore-status "xcrun" "-f" "lldb-dap")))
+                ((file-executable-p path)))
+      (setf (plist-get (alist-get 'lldb-dap dape-configs) 'command) path))))
+
 (provide 'bf-config-darwin)
 ;;; bf-config-darwin.el ends here

@@ -74,6 +74,19 @@ you can learn Vim as you go. Each one also works here, through evil.
 | `D` | find references | | | documentation at point | `K` |
 | `i` | find implementation | | | jump back / forward | `C-o` / `C-i` |
 
+| `SPC d` debug | | | |
+|---|---|---|---|
+| `d` | start a debug session | `n` | next line (step over) |
+| `b` | toggle breakpoint | `s` / `o` | step in / out |
+| `B` | remove all breakpoints | `c` | continue |
+| `l` / `e` | log / conditional breakpoint | `u` | run to cursor |
+| `x` | evaluate an expression | `r` / `p` | restart / pause |
+| `w` | watch | `q` | quit the session |
+| `i` / `R` | info buffers / REPL | | |
+
+After any `SPC d` step, `n`, `s`, `o`, `c` repeat without the leader
+(repeat-mode); any other key ends that.
+
 | `SPC g` git | | | |
 |---|---|---|---|
 | `g` | status (magit) | `n` / `p` | next / previous change |
@@ -254,6 +267,22 @@ needs `harper-ls` on `PATH` (`brew install harper`).
 | `SPC c n` / `SPC c p` | next / previous problem |
 | `SPC c x` | all problems in this buffer |
 | `TAB` | complete the word from the dictionary |
+
+---
+
+## Debugging: dape
+
+[dape](https://github.com/svaante/dape) talks to debuggers through the
+Debug Adapter Protocol. `SPC d d` asks which configuration to run, for
+example `lldb-dap :program "target/debug/app"`; `TAB` completes the names.
+Info buffers (locals, stack, breakpoints) open on the left, the REPL at
+the bottom, and values appear next to the code while stopped.
+
+| Language | Debugger |
+|---|---|
+| C, C++, Rust | `lldb-dap` (`lldb-dap-rust` for Rust shows `Vec` and `String` contents): from Xcode on macOS (found by itself), `brew install llvm` or your distribution's lldb on Linux. Build with debug info (`-g`, `cargo build`) |
+| Go | `dlv` (`brew install delve`) |
+| Python | `debugpy` in the project's virtualenv (`pip install debugpy`) |
 
 ---
 
