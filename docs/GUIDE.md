@@ -2,7 +2,8 @@
 
 A fast, minimal Emacs 31 setup with Vim keys. One key, **SPC**, opens
 every command. This page is the whole manual: keys first, then what
-each package does.
+each package does. For which keys to use together, task by task, see
+[WORKFLOW.md](WORKFLOW.md).
 
 ---
 

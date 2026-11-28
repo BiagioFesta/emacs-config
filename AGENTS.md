@@ -29,6 +29,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 | `bench/` | Benchmark harness (`bench/run`, `make bench`) |
 | `test/` | Tests (`test/channels`, `make test-channels`) |
 | `docs/GUIDE.md` | How to use this Emacs: keys and packages |
+| `docs/WORKFLOW.md` | The user's own flows, task by task: which keys, together, and when |
 | `docs/DEBUGGING.md` | Debugger setup per language and OS |
 | `docs/CODING-AGENTS.md` | What to install for each coding agent |
 | `docs/adr/` | Architecture decision records |
@@ -85,6 +86,7 @@ Every new layer, package, key or behaviour goes through these steps. The user de
 - Build one layer at a time and test it in a running Emacs.
 - Record significant decisions, with their alternatives and evidence, as ADRs in `docs/adr/` (see ADR 0001). Keep this file to guidelines.
 - **Keep [docs/GUIDE.md](docs/GUIDE.md) up to date in the same commit** as any change users can see: a package, a key, an option, a behaviour. It stays short: one line per package, tables for keys.
+- **Keep [docs/WORKFLOW.md](docs/WORKFLOW.md) up to date** too. It is the user's personal workflow, built over time. When a change touches a task in it (or adds a new one), ask the user how they do that task today, then update the flow and its status (`in use` or `suggested`) in the same commit. Never mark a flow `in use` without the user saying so.
 
 ## Commits
 
