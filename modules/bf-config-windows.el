@@ -2,7 +2,8 @@
 
 ;;; Commentary:
 
-;; Where buffers appear, window helpers, and perspective workspaces.
+;; Where buffers appear, popups, window helpers, and perspective
+;; workspaces.
 
 ;;; Code:
 
@@ -10,19 +11,43 @@
 
 (use-package window
   :custom
-  (display-buffer-alist
-   '(((or (derived-mode . help-mode)
-          (derived-mode . compilation-mode)
-          (derived-mode . xref--xref-buffer-mode)
-          (derived-mode . occur-mode)
-          "\\`\\*\\(Warnings\\|Backtrace\\)\\*\\'")
-      (display-buffer-reuse-window display-buffer-in-side-window)
-      (side . bottom)
-      (slot . 0)
-      (window-height . 0.33))))
   (switch-to-buffer-obey-display-actions t)
   (window-combination-resize t)
   (quit-window-kill-buffer t))
+
+;;;; Popups
+
+(defun bf-config--popup-mode-p (buffer)
+  "Return non-nil if BUFFER's major mode makes it a popup."
+  (provided-mode-derived-p (buffer-local-value 'major-mode buffer)
+                           '(help-mode compilation-mode
+                             xref--xref-buffer-mode occur-mode)))
+
+;; popper shows these buffers in a bottom side window, without selecting
+;; it, and can hide, cycle and promote them.
+(use-package popper
+  :ensure t
+  :hook (after-init . popper-mode)
+  :bind (("C-`" . popper-toggle)
+         ("M-`" . popper-cycle)
+         ("C-M-`" . popper-toggle-type))
+  :custom
+  (popper-reference-buffers
+   '(bf-config--popup-mode-p
+     ;; vterm displays its buffer before turning on `vterm-mode'.
+     "\\`\\*vterm"
+     "\\`\\*\\(Warnings\\|Backtrace\\)\\*\\'"))
+  (popper-display-function #'popper-display-popup-at-bottom)
+  (popper-group-function #'popper-group-by-perspective)
+  :config
+  ;; Promoting and demoting go through `quit-window', which would kill
+  ;; the buffer because of `quit-window-kill-buffer'.
+  (defun bf-config--popper-keep-buffer (fn &rest args)
+    "Call FN with ARGS without killing the buffer that changes status."
+    (let ((quit-window-kill-buffer nil))
+      (apply fn args)))
+  (advice-add 'popper-raise-popup :around #'bf-config--popper-keep-buffer)
+  (advice-add 'popper-lower-to-popup :around #'bf-config--popper-keep-buffer))
 
 ;;;; Navigation
 

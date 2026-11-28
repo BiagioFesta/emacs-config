@@ -18,6 +18,7 @@
 (require 'bf-config-keys)
 (require 'bf-config-completion)
 (require 'bf-config-windows)
+(require 'bf-config-term)
 (require 'bf-config-editing)
 (require 'bf-config-git)
 (require 'bf-config-prog)

@@ -89,8 +89,16 @@ you can learn Vim as you go. Each one also works here, through evil.
 | `=` | equal sizes | `C-w =` | `k` | kill workspace |
 | `a` | jump to window by letter | | | |
 | `u` / `U` | undo / redo layout | | | |
+| `` ` `` | hide / show the last popup | | | |
+| `~` | next popup | | | |
+| `!` | popup ↔ normal window | | | |
 
 `SPC w` is evil's `C-w` map: every Vim `C-w` key works after `SPC w` too.
+
+| `SPC o` open | |
+|---|---|
+| `t` | terminal of this project (at its root) |
+| `T` | new terminal in this folder |
 
 | `SPC h` help | | `SPC t` toggle | | `SPC q` quit | | Vim |
 |---|---|---|---|---|---|---|
@@ -222,7 +230,8 @@ Markers update when you save and after magit commands.
 
 | Feature | What it does |
 |---|---|
-| Popup window | Help, compile, grep and xref results open at the bottom. `q` closes it and kills the buffer |
+| [popper](https://github.com/karthink/popper) | Help, compile, grep, xref and terminal buffers open as popups at the bottom, without taking the focus. `q` closes a popup and kills its buffer; `` C-` `` or `` SPC w ` `` only hides it, so the same key brings it back. `` M-` `` / `SPC w ~` cycles popups; `` C-M-` `` / `SPC w !` turns a popup into a normal window and back. Popups are kept per workspace |
+| [vterm](https://github.com/akermu/emacs-libvterm) | A real terminal: `SPC o t` opens the project's own, at its root, as a popup. Its first start compiles a module (needs `cmake`, `libtool` and `libvterm`: `brew install cmake libtool libvterm` on macOS, `libvterm-dev` on Debian/Ubuntu) |
 | Balanced splits | A new split resizes all windows in the row evenly |
 | winner | Undo window layout changes: `SPC w u` |
 | [ace-window](https://github.com/abo-abo/ace-window) | `M-o` or `SPC w a`, then a letter, jumps to that window |

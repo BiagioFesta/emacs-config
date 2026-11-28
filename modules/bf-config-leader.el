@@ -80,7 +80,15 @@
   :parent evil-window-map
   "a" 'ace-window
   "u" 'winner-undo
-  "U" 'winner-redo)
+  "U" 'winner-redo
+  "`" 'popper-toggle
+  "~" 'popper-cycle
+  "!" 'popper-toggle-type)
+
+(defvar-keymap bf-config-leader-open-map
+  :doc "Leader keys for opening tools."
+  "t" 'bf-config-term-project
+  "T" 'bf-config-term-here)
 
 (defvar-keymap bf-config-leader-workspace-map
   :doc "Leader keys for perspective workspaces."
@@ -115,6 +123,7 @@
   "c" (cons "code" bf-config-leader-code-map)
   "g" (cons "git" bf-config-leader-git-map)
   "w" (cons "window" bf-config-leader-window-map)
+  "o" (cons "open" bf-config-leader-open-map)
   "TAB" (cons "workspace" bf-config-leader-workspace-map)
   "h" (cons "help" help-map)
   "t" (cons "toggle" bf-config-leader-toggle-map)
