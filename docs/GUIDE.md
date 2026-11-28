@@ -32,41 +32,45 @@ Press **SPC** in normal, visual or motion state, **M-SPC** (Option-Space)
 in insert state. Wait a moment and a menu (which-key) shows what comes
 next.
 
-| Key | Does |
-|---|---|
-| `SPC SPC` | Find a file in the current project |
-| `SPC .` | Find a file |
-| `SPC ,` | Switch buffer |
-| `SPC :` | Run a command (`M-x`) |
-| `SPC u` | Universal argument (`C-u` scrolls in evil) |
+The **Vim** columns show the standard Vim key for the same action, so
+you can learn Vim as you go. Each one also works here, through evil.
 
-| `SPC f` file | | `SPC b` buffer | |
-|---|---|---|---|
-| `f` | find file | `b` | switch buffer |
-| `r` | recent files | `k` | kill buffer |
-| `s` | save | `i` | buffer list (ibuffer) |
-| `S` | save as | `r` | reload from disk |
-| `R` | rename file | `n` / `p` | next / previous buffer |
+| Key | Does | Vim |
+|---|---|---|
+| `SPC SPC` | Find a file in the current project | |
+| `SPC .` | Find a file | `:e file` |
+| `SPC ,` | Switch buffer | `:b name` |
+| `SPC :` | Run a command (`M-x`) | |
+| `SPC u` | Universal argument (`C-u` scrolls in evil) | |
 
-| `SPC p` project | | `SPC s` search | |
-|---|---|---|---|
-| `p` | switch project | `s` | lines in this buffer |
-| `f` | find file | `p` | text in project (ripgrep) |
-| `b` | project buffers | `i` | jump to a definition (imenu) |
-| `s` | search (ripgrep) | `u` | undo history (vundo) |
-| `d` | project folder (dired) | | |
-| `c` | compile | | |
-| `k` | kill project buffers | | |
+| `SPC f` file | | Vim | `SPC b` buffer | | Vim |
+|---|---|---|---|---|---|
+| `f` | find file | `:e` | `b` | switch buffer | `:b` |
+| `r` | recent files | | `k` | kill buffer | `:bd` |
+| `s` | save | `:w` | `i` | buffer list (ibuffer) | `:ls` |
+| `S` | save as | `:sav` | `r` | reload from disk | `:e!` |
+| `R` | rename file | | `n` / `p` | next / previous buffer | `:bn` / `:bp` |
+| | | | | last buffer | `C-^` |
 
-| `SPC c` code | | | |
-|---|---|---|---|
-| `a` | code actions (fixes) | `x` | errors in this buffer |
-| `r` | rename symbol | `X` | errors in the project |
-| `f` | format buffer | `n` / `p` | next / previous error |
-| `o` | organize imports | `l` | start the language server |
-| `d` | go to definition (`gd`) | `q` | stop the language server |
-| `D` | find references | | |
-| `i` | find implementation | | |
+| `SPC p` project | | Vim | `SPC s` search | | Vim |
+|---|---|---|---|---|---|
+| `p` | switch project | | `s` | lines in this buffer | `/` `?` |
+| `f` | find file | | `p` | text in project (ripgrep) | `:grep` |
+| `b` | project buffers | | `i` | jump to a definition (imenu) | |
+| `s` | search (ripgrep) | `:grep` | `u` | undo history (vundo) | |
+| `d` | project folder (dired) | | | word under cursor | `*` `#` |
+| `c` | compile | `:make` | | | |
+| `k` | kill project buffers | | | | |
+
+| `SPC c` code | | Vim | | | Vim |
+|---|---|---|---|---|---|
+| `a` | code actions (fixes) | | `x` | errors in this buffer | |
+| `r` | rename symbol | | `X` | errors in the project | |
+| `f` | format buffer | | `n` / `p` | next / previous error | |
+| `o` | organize imports | | `l` | start the language server | |
+| `d` | go to definition | `gd` | `q` | stop the language server | |
+| `D` | find references | | | documentation at point | `K` |
+| `i` | find implementation | | | jump back / forward | `C-o` / `C-i` |
 
 | `SPC g` git | | | |
 |---|---|---|---|
@@ -76,20 +80,24 @@ next.
 | `b` | blame | | |
 | `l` | log of this file | | |
 
-| `SPC w` window | | `SPC TAB` workspace | |
-|---|---|---|---|
-| `h` `j` `k` `l` | move left/down/up/right | `TAB` | switch or create |
-| `s` / `v` | split below / right | `n` / `p` | next / previous |
-| `c` / `o` | close this / close others | `r` | rename |
-| `a` | jump to window by letter | `a` | add buffer |
-| `u` / `U` | undo / redo layout | `k` | kill workspace |
+| `SPC w` window | | Vim | `SPC TAB` workspace | |
+|---|---|---|---|---|
+| `h` `j` `k` `l` | move left/down/up/right | `C-w h` … `C-w l` | `TAB` | switch or create |
+| `w` / `p` | next / last window | `C-w w` / `C-w p` | `n` / `p` | next / previous |
+| `s` / `v` | split below / right | `C-w s` / `C-w v` | `r` | rename |
+| `c` / `o` | close this / close others | `C-w c` / `C-w o` | `a` | add buffer |
+| `=` | equal sizes | `C-w =` | `k` | kill workspace |
+| `a` | jump to window by letter | | | |
+| `u` / `U` | undo / redo layout | | | |
 
-| `SPC h` help | | `SPC t` toggle | | `SPC q` quit | |
-|---|---|---|---|---|---|
-| `f` | function | `l` | line numbers | `q` | quit Emacs |
-| `v` | variable | `w` | line wrap | `r` | restart Emacs |
-| `k` | key | | | | |
-| `m` | current modes | | | | |
+`SPC w` is evil's `C-w` map: every Vim `C-w` key works after `SPC w` too.
+
+| `SPC h` help | | `SPC t` toggle | | `SPC q` quit | | Vim |
+|---|---|---|---|---|---|---|
+| `f` | function | `l` | line numbers | `q` | quit Emacs | `:qa` |
+| `v` | variable | `w` | line wrap | `r` | restart Emacs | |
+| `k` | key | | | | | |
+| `m` | current modes | | | | | |
 
 `SPC h` is Emacs's full help menu (`C-h`).
 
