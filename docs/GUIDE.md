@@ -195,6 +195,23 @@ Previews of files (recent files, grep, bookmarks) wait for a short pause.
 In text buffers the popup does not open by itself: press `TAB` to
 complete, with dictionary words first.
 
+### Templates: tempel
+
+[tempel](https://github.com/minad/tempel) inserts templates with fields to
+fill. Type `<` and the start of a name, for example `<tod`, and pick it
+from the popup. Your own templates are in `templates.eld`;
+[tempel-collection](https://github.com/Crandel/tempel-collection) adds
+common ones per language. Language servers' completions that insert
+arguments (`add(int a, int b)`) use the same fields
+([eglot-tempel](https://github.com/fejfighter/eglot-tempel)).
+
+| Key | Does |
+|---|---|
+| `<name` | offer templates in the popup |
+| `SPC i s` | pick a template from a list |
+| `TAB` / `S-TAB` | next / previous field while filling a template |
+| `M-RET` | finish the template |
+
 ### Acting on things: embark
 
 [embark](https://github.com/oantolin/embark) opens a menu of actions for

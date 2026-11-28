@@ -22,6 +22,7 @@ Guidelines for humans and AI agents working on this Emacs configuration.
 | `init.el` | Thin loader: `require`s the modules in order |
 | `modules/bf-config-*.el` | Configuration, one feature per module |
 | `user-lisp/` | Personal commands and helpers. Emacs byte-compiles them and generates autoloads |
+| `templates.eld` | Text templates for tempel |
 | `var/` | State and caches (git-ignored) |
 | `local-preload.el` | Per-machine settings loaded before the modules (git-ignored) |
 | `local.el` | Per-machine settings loaded after the modules (git-ignored) |

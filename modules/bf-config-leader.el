@@ -95,6 +95,10 @@
   "r" 'diff-hl-revert-hunk
   "s" 'diff-hl-stage-current-hunk)
 
+(defvar-keymap bf-config-leader-insert-map
+  :doc "Leader keys for inserting text."
+  "s" 'tempel-insert)
+
 (defvar-keymap bf-config-leader-window-map
   :doc "Leader keys for windows, on top of evil's window keys."
   :parent evil-window-map
@@ -146,6 +150,7 @@
   "c" (cons "code" bf-config-leader-code-map)
   "d" (cons "debug" bf-config-leader-debug-map)
   "g" (cons "git" bf-config-leader-git-map)
+  "i" (cons "insert" bf-config-leader-insert-map)
   "w" (cons "window" bf-config-leader-window-map)
   "o" (cons "open" bf-config-leader-open-map)
   "TAB" (cons "workspace" bf-config-leader-workspace-map)

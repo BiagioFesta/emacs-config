@@ -6,7 +6,7 @@
 ;; any order, marginalia annotates candidates, and consult adds search
 ;; and navigation commands.  In buffers, corfu pops up candidates while
 ;; typing, and cape adds file, keyword and word sources.  embark acts on
-;; the candidate or the thing at point.
+;; the candidate or the thing at point.  tempel expands templates.
 
 ;;; Code:
 
@@ -85,6 +85,42 @@
 (use-package embark-consult
   :ensure t
   :after (embark consult))
+
+;;;; Templates
+
+(use-package tempel
+  :ensure t
+  :custom
+  (tempel-path (expand-file-name "templates.eld" user-emacs-directory))
+  :bind (:map tempel-map
+         ("TAB" . tempel-next)
+         ("<backtab>" . tempel-previous)))
+
+(defun bf-config--tempel-capf ()
+  "Offer templates only after a <, as in <for."
+  (cape-wrap-trigger #'tempel-complete ?<))
+
+;; Depth -50: eglot adds its own Capf later, and would otherwise answer
+;; first for the word after the <.
+(defun bf-config--tempel-setup ()
+  "Try templates before the mode's own completion in this buffer."
+  (add-hook 'completion-at-point-functions #'bf-config--tempel-capf -50 t))
+
+(dolist (hook '(prog-mode-hook text-mode-hook conf-mode-hook))
+  (add-hook hook #'bf-config--tempel-setup))
+
+;; Community templates for many languages, added to tempel's sources.
+(use-package tempel-collection
+  :ensure t
+  :defer t)
+
+;; eglot expands server snippets (function arguments as fields) only
+;; through a snippet engine; this one is tempel.
+(use-package eglot-tempel
+  :ensure t
+  :after eglot
+  :config
+  (eglot-tempel-mode 1))
 
 (provide 'bf-config-completion)
 ;;; bf-config-completion.el ends here
