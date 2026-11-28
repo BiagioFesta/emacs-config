@@ -81,7 +81,7 @@ you can learn Vim as you go. Each one also works here, through evil.
 | `r` | rename symbol | | `X` | errors in the project | |
 | `f` | format buffer | | `n` / `p` | next / previous error | |
 | `o` | organize imports | | `l` | start the language server | |
-| `d` | go to definition | `gd`; `gD` in the other window | `q` | stop the language server | |
+| `d` | go to definition | `gd`; `gD` in the other window; `gp` in a window below | `q` | stop the language server | |
 | `D` | find references | | | documentation at point | `K` |
 | `i` | find implementation | | | jump back / forward, line centred | `C-o` / `C-i` |
 
@@ -286,6 +286,19 @@ one) and keeps the caller in view: explore from there with `gd` and
 definitions or references, pick one in the minibuffer: type to narrow,
 and a preview follows after a short pause. `C-c C-e` turns the list into
 an `*xref*` buffer that stays open, where `e` edits every match at once.
+
+**Peeking.** `gp` splits your window and opens the definition in the
+lower half, with the line centred, and moves you there. Your code stays
+in view above.
+
+| Key in the lower window | Does |
+|---|---|
+| `gd` | go deeper, in the same window |
+| `C-o` / `Tab` | back / forward through the definitions you visited |
+| `SPC w c` | close it and return to your code |
+
+`gp` replaces Vim's "paste after, cursor after it": `p` then `` `] ``
+pastes and puts the cursor on the last pasted character.
 
 Formatting runs only when you ask (`SPC c f`). In files over a few MB,
 typing in a tree-sitter mode slows down: each key reparses the file.

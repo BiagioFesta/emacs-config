@@ -34,9 +34,18 @@
   (when (executable-find "rg")
     (setq xref-search-program 'ripgrep)))
 
-;; gd stays in this window; gD keeps the caller in view.
+(defun bf-config-peek ()
+  "Open the definition at point in a window below this one, and move there.
+In it, `gd' goes deeper and `C-o' back; `SPC w c' closes it."
+  (interactive)
+  (let ((display-buffer-overriding-action '((display-buffer-below-selected))))
+    (call-interactively #'xref-find-definitions-other-window)))
+
+;; gd stays in this window; gD keeps the caller in view; gp peeks below,
+;; in place of evil's paste-after.
 (evil-define-key '(normal motion) 'global
-  "gD" #'xref-find-definitions-other-window)
+  "gD" #'xref-find-definitions-other-window
+  "gp" #'bf-config-peek)
 
 ;; xref first: it asks the language server, and centres the line after
 ;; the jump.  imenu, evil's default first choice, matches names only.
