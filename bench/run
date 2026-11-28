@@ -6,6 +6,7 @@
 #   EMACS_ARGS    extra Emacs arguments, e.g. -Q for a baseline
 #   PROFILE=FILE  write the CPU profiler call tree of the last run to FILE
 #   CONFIG_DIR=D  run against D, kept as is, instead of a throwaway copy
+#   GUI=1         run the macOS GUI app (EMACS_APP, default /Applications/Emacs.app)
 #
 # Runs Emacs in a pseudo-terminal so redisplay is real, against a
 # throwaway copy of the config, and prints min/median/mean seconds.
@@ -36,6 +37,27 @@ with_timeout_and_open_stdin() {
   ' "$@"
 }
 
+# Run the GUI app and wait for it, killing it after the timeout.
+run_gui() {
+  open -n -W -a "${EMACS_APP:-/Applications/Emacs.app}" \
+    --env "BF_BENCH_SCENARIO=$scenario" --env "BF_BENCH_ARG=$arg" \
+    --env "BF_BENCH_OUT=$out" --env "BF_BENCH_SETUP=${SETUP:-}" \
+    --env "BF_BENCH_PROFILE=${PROFILE:-}" \
+    --args --init-directory="$config" ${EMACS_ARGS:-} -l "$here/bf-bench.el" \
+    --eval "(add-hook 'emacs-startup-hook #'bf-bench-run 200)" &
+  gui_pid=$!
+  ticks=0
+  while kill -0 "$gui_pid" 2>/dev/null; do
+    if [ "$ticks" -ge $(( ${TIMEOUT:-60} * 5 )) ]; then
+      pkill -f -- "--init-directory=$config" || true
+      break
+    fi
+    sleep 0.2
+    ticks=$((ticks + 1))
+  done
+  wait "$gui_pid" 2>/dev/null || true
+}
+
 config=${CONFIG_DIR:-$scratch}
 if [ -z "${CONFIG_DIR:-}" ]; then
   (cd "$here/.." && rsync -a --exclude "*.elc" early-init.el init.el modules "$config/")
@@ -51,13 +73,17 @@ fi
 i=0
 while [ "$i" -lt "$runs" ]; do
   out=$(mktemp)
-  BF_BENCH_SCENARIO=$scenario BF_BENCH_ARG=$arg BF_BENCH_OUT=$out \
-  BF_BENCH_SETUP=${SETUP:-} BF_BENCH_PROFILE=${PROFILE:-} TERM=vt100 \
-    with_timeout_and_open_stdin "${TIMEOUT:-60}" \
-    script -q /dev/null emacs -nw --init-directory="$config" ${EMACS_ARGS:-} \
-      -l "$here/bf-bench.el" \
-      --eval "(add-hook 'emacs-startup-hook #'bf-bench-run 200)" \
-      >/dev/null 2>&1 || true
+  if [ -n "${GUI:-}" ]; then
+    run_gui
+  else
+    BF_BENCH_SCENARIO=$scenario BF_BENCH_ARG=$arg BF_BENCH_OUT=$out \
+    BF_BENCH_SETUP=${SETUP:-} BF_BENCH_PROFILE=${PROFILE:-} TERM=vt100 \
+      with_timeout_and_open_stdin "${TIMEOUT:-60}" \
+      script -q /dev/null emacs -nw --init-directory="$config" ${EMACS_ARGS:-} \
+        -l "$here/bf-bench.el" \
+        --eval "(add-hook 'emacs-startup-hook #'bf-bench-run 200)" \
+        >/dev/null 2>&1 || true
+  fi
   line=$(cat "$out")
   rm -f "$out"
   case $line in

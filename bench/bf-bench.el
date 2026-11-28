@@ -5,7 +5,7 @@
 ;; Scenarios run inside a real interactive session by bench/run, which
 ;; passes parameters through the environment:
 ;;
-;;   BF_BENCH_SCENARIO  startup | open-files | scroll | long-line
+;;   BF_BENCH_SCENARIO  startup | open-files | scroll | type | long-line
 ;;   BF_BENCH_ARG       scenario argument (directory or file)
 ;;   BF_BENCH_SETUP     elisp evaluated before the scenario (the variant)
 ;;   BF_BENCH_OUT       file receiving one line: SECONDS GCS GC-SECONDS
@@ -76,6 +76,17 @@
      (scroll-up-command)
      (redisplay t))))
 
+(defun bf-bench-type (file)
+  "Time inserting 200 characters in FILE, redisplaying after each.
+The buffer is never saved."
+  (bf-bench--visit file)
+  (let ((inhibit-read-only t))
+    (prog1 (bf-bench--time
+            (dotimes (_ 200)
+              (insert "x")
+              (redisplay t)))
+      (set-buffer-modified-p nil))))
+
 (defun bf-bench-long-line (file)
   "Time moving across the first, very long, line of FILE."
   (bf-bench--visit file)
@@ -94,6 +105,7 @@
       ("startup" (float-time (time-subtract after-init-time before-init-time)))
       ("open-files" (bf-bench-open-files arg))
       ("scroll" (bf-bench-scroll arg))
+      ("type" (bf-bench-type arg))
       ("long-line" (bf-bench-long-line arg))
       (other (error "Unknown scenario: %S" other)))))
 
@@ -125,6 +137,10 @@
   "Run the scenario described by the BF_BENCH_* environment variables.
 Always exits Emacs: an error or a prompt is reported as an ERROR line."
   (bf-bench--forbid-prompts)
+  ;; Real repositories ship directory-local variables and large files,
+  ;; whose questions would otherwise abort the scenario.
+  (setq enable-local-variables :safe
+        large-file-warning-threshold nil)
   (condition-case err
       (let ((seconds (bf-bench--measure)))
         (bf-bench--write-result (format "%.6f %d %.6f" seconds gcs-done gc-elapsed)))
