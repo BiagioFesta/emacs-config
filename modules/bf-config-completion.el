@@ -4,7 +4,8 @@
 
 ;; vertico shows candidates, orderless matches space-separated words in
 ;; any order, marginalia annotates candidates, and consult adds search
-;; and navigation commands.
+;; and navigation commands.  In buffers, corfu pops up candidates while
+;; typing, and cape adds file, keyword and word sources.
 
 ;;; Code:
 
@@ -43,6 +44,33 @@
    consult-source-bookmark consult-source-file-register
    consult-source-recent-file consult-source-project-recent-file
    :preview-key '(:debounce 0.4 any)))
+
+;;;; In-buffer completion
+
+(setq tab-always-indent 'complete
+      text-mode-ispell-word-completion nil)
+
+(use-package corfu
+  :ensure t
+  :hook ((after-init . global-corfu-mode)
+         (global-corfu-mode . corfu-popupinfo-mode)
+         (global-corfu-mode . corfu-history-mode))
+  ;; M-SPC is the leader in insert state.
+  :bind (:map corfu-map ("C-SPC" . corfu-insert-separator))
+  :custom
+  (corfu-auto t)
+  :config
+  ;; `corfu-history-mode' registers itself only if savehist is already on.
+  (with-eval-after-load 'savehist
+    (add-to-list 'savehist-additional-variables 'corfu-history)))
+
+;; Each `add-hook' goes first: the resulting order is file, keyword, words.
+(use-package cape
+  :ensure t
+  :init
+  (add-hook 'completion-at-point-functions #'cape-dabbrev)
+  (add-hook 'completion-at-point-functions #'cape-keyword)
+  (add-hook 'completion-at-point-functions #'cape-file))
 
 (provide 'bf-config-completion)
 ;;; bf-config-completion.el ends here

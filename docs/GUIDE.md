@@ -149,6 +149,23 @@ In the list:
 File names use prefix matching: `~/.e/i` then `TAB` expands paths.
 Previews of files (recent files, grep, bookmarks) wait for a short pause.
 
+### While typing: corfu and cape
+
+| Package | What it does |
+|---|---|
+| [corfu](https://github.com/minad/corfu) | A popup of candidates appears after 3 letters and a short pause, with the documentation of the selected one beside it. Candidates you picked before come first |
+| [cape](https://github.com/minad/cape) | Adds file paths, language keywords and words from open buffers of the same mode to what the mode (eglot, Emacs Lisp) offers |
+
+| Key | Does |
+|---|---|
+| `TAB` | Indent; if already indented, complete |
+| `C-n` / `C-p` or `C-j` / `C-k` | next / previous candidate |
+| `RET` | insert the candidate |
+| `ESC` | close the popup and go to normal state |
+| `C-SPC` | add a separator, to match several words in any order (orderless) |
+
+Dictionary words are not offered in text buffers.
+
 Standard Emacs keys also use consult:
 
 | Key | Does |
