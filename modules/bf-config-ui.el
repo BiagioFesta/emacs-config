@@ -43,5 +43,11 @@ no frame to check it against, so it uses FONT as given."
 
 (bf-config-ui-set-font bf-config-ui-font)
 
+;;;; Mode line
+
+(use-package emacs
+  :custom
+  (mode-line-collapse-minor-modes t))
+
 (provide 'bf-config-ui)
 ;;; bf-config-ui.el ends here
