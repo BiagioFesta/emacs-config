@@ -174,7 +174,8 @@ Previews of files (recent files, grep, bookmarks) wait for a short pause.
 | `ESC` | close the popup and go to normal state |
 | `C-SPC` | add a separator, to match several words in any order (orderless) |
 
-Dictionary words are not offered in text buffers.
+In text buffers the popup does not open by itself: press `TAB` to
+complete, with dictionary words first.
 
 ### Acting on things: embark
 
@@ -232,6 +233,23 @@ Inlay hints (types shown inline as overlays) are turned off.
 
 Formatting runs only when you ask (`SPC c f`). In files over a few MB,
 typing in a tree-sitter mode slows down: each key reparses the file.
+
+---
+
+## Writing: Harper
+
+[Harper](https://writewithharper.com) checks spelling and grammar in every
+text buffer: commit messages, Markdown (`.md` opens in Emacs 31's
+`markdown-ts-mode`) and plain text. It runs offline, through eglot, and
+needs `harper-ls` on `PATH` (`brew install harper`).
+
+| Key | Does |
+|---|---|
+| (wavy underline) | a spelling or grammar problem; the message shows in the echo area |
+| `SPC c a` on it | fixes: replacement words, ignore, or add to your dictionary |
+| `SPC c n` / `SPC c p` | next / previous problem |
+| `SPC c x` | all problems in this buffer |
+| `TAB` | complete the word from the dictionary |
 
 ---
 
