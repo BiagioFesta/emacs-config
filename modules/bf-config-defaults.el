@@ -65,10 +65,15 @@
 
 ;;;; Editing
 
+(defun bf-config--confirm-quit (prompt)
+  "Ask PROMPT and wait for a typed yes or no, even with `use-short-answers'."
+  (let ((use-short-answers nil))
+    (yes-or-no-p prompt)))
+
 (use-package emacs
   :custom
   (use-short-answers t)
-  (confirm-kill-emacs #'yes-or-no-p)
+  (confirm-kill-emacs #'bf-config--confirm-quit)
   (indent-tabs-mode nil)
   (require-final-newline t)
   (sentence-end-double-space nil)
