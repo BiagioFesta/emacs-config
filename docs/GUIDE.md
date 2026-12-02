@@ -520,6 +520,7 @@ perspective also has its own prefix, `C-c M-p`.
 | Long lines | Very long lines (minified files) stay fast (`so-long`) |
 | editorconfig | Follows `.editorconfig` files |
 | Typing | Typing replaces the selection; `y`/`n` instead of `yes`/`no` |
+| Quit | Closing Emacs asks first (`y` / `n`) |
 | No clutter | No backup, auto-save or lock files |
 | macOS dired | Folder listings are computed in Emacs, without `ls` |
 

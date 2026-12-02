@@ -68,6 +68,7 @@
 (use-package emacs
   :custom
   (use-short-answers t)
+  (confirm-kill-emacs #'yes-or-no-p)
   (indent-tabs-mode nil)
   (require-final-newline t)
   (sentence-end-double-space nil)
