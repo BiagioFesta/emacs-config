@@ -24,6 +24,9 @@
         evil-want-C-u-scroll t
         evil-want-Y-yank-to-eol t
         evil-undo-system 'undo-redo)
+  :custom
+  (evil-split-window-below t)
+  (evil-vsplit-window-right t)
   :hook (evil-jumps-post-jump . recenter)
   :config
   (evil-mode 1))
