@@ -500,7 +500,7 @@ include by default; the second command adds it.
 | [vterm](https://github.com/akermu/emacs-libvterm) | A real terminal: `SPC o t` opens the project's own, at its root, as a popup. Its first start compiles a module (needs `cmake`, `libtool` and `libvterm`: `brew install cmake libtool libvterm` on macOS, `libvterm-dev` on Debian/Ubuntu) |
 | Balanced splits | A new split resizes all windows in the row evenly |
 | winner | Undo window layout changes: `SPC w u` |
-| [ace-window](https://github.com/abo-abo/ace-window) | `M-o` or `SPC w a`, then a letter, jumps to that window |
+| [ace-window](https://github.com/abo-abo/ace-window) | `SPC w w` (or `M-o`) moves to another window: with two it switches at once, with more each window shows a home-row letter (`a s d f`…) to press. Before the letter, `x` closes a window, `m` swaps it, `?` lists more |
 | [perspective](https://github.com/nex3/perspective-el) | Workspaces, each with its own buffers (`SPC TAB`). `SPC ,` only lists the current workspace's buffers |
 | Layout keys | Reshape all windows at once, keeping their buffers: `SPC w X` transpose (side by side ↔ stacked), `SPC w ]` / `SPC w [` rotate the layout 90° clockwise / anticlockwise, `SPC w F` / `SPC w V` flip left-right / top-down. Also on `C-x w t`, `C-x w r`, `C-x w f` (Emacs 31). Popups stay where they are |
 

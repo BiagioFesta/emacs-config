@@ -118,7 +118,7 @@ Prefer `SPC c r` when a server runs: it knows scopes, text search does not.
 | Need | Keys |
 |---|---|
 | Split right / below | `SPC w v` / `SPC w s` |
-| Move between windows | `SPC w h` `j` `k` `l`, or `SPC w a` and a letter |
+| Move between windows | `SPC w w`; with 3 or more, then the letter on the window |
 | Close this / all others | `SPC w c` / `SPC w o` |
 | Undo a layout mess | `SPC w u` (repeat to go further back) |
 | Side by side ↔ stacked | `SPC w X` |

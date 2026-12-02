@@ -123,7 +123,7 @@
 (defvar-keymap bf-config-leader-window-map
   :doc "Leader keys for windows, on top of evil's window keys."
   :parent evil-window-map
-  "a" 'ace-window
+  "w" 'ace-window
   "u" 'winner-undo
   "U" 'winner-redo
   "`" 'popper-toggle
