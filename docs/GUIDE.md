@@ -496,7 +496,7 @@ include by default; the second command adds it.
 
 | Feature | What it does |
 |---|---|
-| [popper](https://github.com/karthink/popper) | Help, compile, grep, xref and terminal buffers open as popups at the bottom, without taking the focus. `q` closes a popup and kills its buffer; `` C-` `` or `` SPC w ` `` only hides it, so the same key brings it back. `` M-` `` / `SPC w ~` cycles popups; `` C-M-` `` / `SPC w !` turns a popup into a normal window and back. Popups are kept per workspace |
+| [popper](https://github.com/karthink/popper) | Help, compile, grep, xref and terminal buffers open as popups at the bottom, without taking the focus. The compile popup follows the output as it runs, and stops at the first error. `q` closes a popup and kills its buffer; `` C-` `` or `` SPC w ` `` only hides it, so the same key brings it back. `` M-` `` / `SPC w ~` cycles popups; `` C-M-` `` / `SPC w !` turns a popup into a normal window and back. Popups are kept per workspace |
 | [vterm](https://github.com/akermu/emacs-libvterm) | A real terminal: `SPC o t` opens the project's own, at its root, as a popup. Its first start compiles a module (needs `cmake`, `libtool` and `libvterm`: `brew install cmake libtool libvterm` on macOS, `libvterm-dev` on Debian/Ubuntu) |
 | Splits | A new split opens below or to the right and takes the focus; all windows in the row resize evenly |
 | winner | Undo window layout changes: `SPC w u` |

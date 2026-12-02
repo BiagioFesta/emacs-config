@@ -73,5 +73,12 @@ In it, `gd' goes deeper and `C-o' back; `SPC w c' closes it."
   :commands (flymake-show-buffer-diagnostics flymake-show-project-diagnostics
              flymake-goto-next-error flymake-goto-prev-error))
 
+;;;; Compile
+
+(use-package compile
+  :defer t
+  :custom
+  (compilation-scroll-output 'first-error))
+
 (provide 'bf-config-prog)
 ;;; bf-config-prog.el ends here
