@@ -31,6 +31,38 @@
   :config
   (evil-mode 1))
 
+;;;; Scrolling
+
+(use-package scroll-on-jump
+  :ensure t
+  :defer t
+  :custom
+  (scroll-on-jump-duration 0.1))
+
+(defun bf-config--scroll-centred (scroll)
+  "Run the SCROLL command animated, then put the cursor mid-window."
+  (call-interactively (scroll-on-jump-with-scroll-interactive scroll))
+  (move-to-window-line nil))
+
+(defun bf-config-scroll-down ()
+  "Scroll down half a page; the cursor lands mid-window."
+  (interactive)
+  (bf-config--scroll-centred #'evil-scroll-down))
+
+(defun bf-config-scroll-up ()
+  "Scroll up half a page; the cursor lands mid-window."
+  (interactive)
+  (bf-config--scroll-centred #'evil-scroll-up))
+
+(dolist (cmd '(bf-config-scroll-down bf-config-scroll-up))
+  (evil-set-command-properties cmd :repeat nil :keep-visual t))
+
+(evil-define-key '(normal motion) 'global
+  (kbd "C-d") #'bf-config-scroll-down
+  (kbd "C-u") #'bf-config-scroll-up
+  "+" #'bf-config-scroll-down
+  "_" #'bf-config-scroll-up)
+
 (use-package evil-collection
   :ensure t
   :after evil

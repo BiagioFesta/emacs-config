@@ -12,6 +12,13 @@
 (autoload 'markdown-ts-mode "markdown-ts-mode" nil t)
 (add-to-list 'auto-mode-alist '("\\.md\\'" . markdown-ts-mode))
 
+;; Inside a table this mode binds <return>, which wins over evil's RET:
+;; in normal state Return would add table rows.  Insert state keeps it.
+(declare-function evil-define-minor-mode-key "evil-core")
+(with-eval-after-load 'evil
+  (evil-define-minor-mode-key '(normal motion) 'markdown-ts-in-table-mode
+    (kbd "<return>") #'evil-ret))
+
 ;; Markdown first: eglot matches derived modes, and markdown-ts-mode
 ;; derives from text-mode.
 (with-eval-after-load 'eglot

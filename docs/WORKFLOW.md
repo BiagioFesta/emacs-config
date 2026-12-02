@@ -105,6 +105,7 @@ Prefer `SPC c r` when a server runs: it knows scopes, text search does not.
 
 | Need | Keys |
 |---|---|
+| Skim through the file | `+` / `_` (half a page down / up) |
 | A line I can see | relative number, then `5j` / `12k` |
 | A spot I can see | `s` and two characters, then the label |
 | Back where I was | `C-o` |

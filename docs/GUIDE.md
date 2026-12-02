@@ -147,7 +147,7 @@ in special buffers like dired and help too
 | Key | Does |
 |---|---|
 | `u` / `C-r` | undo / redo |
-| `C-u` / `C-d` | scroll up / down half a page |
+| `+` / `_`, or `C-d` / `C-u` | scroll half a page down / up, animated ([scroll-on-jump](https://codeberg.org/ideasman42/emacs-scroll-on-jump)); the cursor lands in the middle of the window |
 | `Y` | copy to end of line |
 | `5j`, `12k` | jump using the relative line numbers |
 | `SPC s u` | undo history as a tree (vundo) |
@@ -312,6 +312,10 @@ typing in a tree-sitter mode slows down: each key reparses the file.
 text buffer: commit messages, Markdown (`.md` opens in Emacs 31's
 `markdown-ts-mode`) and plain text. It runs offline, through eglot, and
 needs `harper-ls` on `PATH` (`brew install harper`).
+
+In a Markdown table, `TAB` / `S-TAB` move between cells. In insert state
+Return goes to the next row and adds one at the end; in normal state it
+scrolls, as everywhere else.
 
 | Key | Does |
 |---|---|
