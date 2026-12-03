@@ -57,6 +57,9 @@ Return nil for other FORGEs, so ghub looks them up as usual."
 
 (use-package diff-hl
   :ensure t
+  :custom
+  ;; The Markdown preview is a clean reading view.
+  (diff-hl-global-modes '(not image-mode markdown-ts-view-mode))
   :hook ((after-init . global-diff-hl-mode)
          (dired-mode . diff-hl-dired-mode-unless-remote)
          (magit-post-refresh . diff-hl-magit-post-refresh)))

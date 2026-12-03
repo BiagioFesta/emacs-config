@@ -57,10 +57,10 @@ no frame to check it against, so it uses FONT as given."
   :custom
   (display-line-numbers-type 'relative)
   (display-line-numbers-width-start t)
-  :hook ((prog-mode text-mode conf-mode) . display-line-numbers-mode))
+  :hook ((prog-mode text-mode conf-mode markdown-ts-view-mode) . display-line-numbers-mode))
 
 (use-package hl-line
-  :hook ((prog-mode text-mode conf-mode) . hl-line-mode))
+  :hook ((prog-mode text-mode conf-mode markdown-ts-view-mode) . hl-line-mode))
 
 ;; The theme's selection and line colours are too close to tell apart,
 ;; so the line highlight steps aside while a selection is shown.

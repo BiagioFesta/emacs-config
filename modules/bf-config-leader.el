@@ -153,7 +153,8 @@
   :doc "Leader keys for toggles."
   "l" 'display-line-numbers-mode
   "h" 'hl-line-mode
-  "w" 'visual-line-mode)
+  "w" 'visual-line-mode
+  "m" 'bf-config-markdown-toggle-preview)
 
 (defvar-keymap bf-config-leader-quit-map
   :doc "Leader keys for quitting."

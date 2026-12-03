@@ -193,6 +193,16 @@ One workspace per task (`SPC TAB TAB`), one worktree per agent task
 (`SPC l w`). Switch with `SPC TAB n` / `p`. When a task is done:
 `SPC TAB k`, then `SPC l x` to delete its worktree.
 
+## Read and write Markdown
+
+*Status: suggested*
+
+| Need | Keys |
+|---|---|
+| Read a `.md` file | open it: it shows as a preview, markup hidden |
+| Edit it | `i` to type where the cursor is, or `SPC t m`; `SPC t m` again for the preview |
+| A new file | `SPC .` and a name: empty files open for editing |
+
 ## Learn as I go
 
 *Status: suggested*

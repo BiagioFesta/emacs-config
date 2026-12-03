@@ -132,7 +132,7 @@ After any `SPC d` step, `n`, `s`, `o`, `c` repeat without the leader
 | `f` | function | `l` | line numbers | `q` | quit Emacs | `:qa` |
 | `v` | variable | `h` | current-line highlight | `r` | restart Emacs | |
 | `k` | key | `w` | line wrap | | | |
-| `m` | current modes | | | | | |
+| `m` | current modes | `m` | Markdown: preview ↔ edit | | | |
 
 `SPC h` is Emacs's full help menu (`C-h`).
 
@@ -309,9 +309,18 @@ typing in a tree-sitter mode slows down: each key reparses the file.
 ## Writing: Harper
 
 [Harper](https://writewithharper.com) checks spelling and grammar in every
-text buffer: commit messages, Markdown (`.md` opens in Emacs 31's
-`markdown-ts-mode`) and plain text. It runs offline, through eglot, and
-needs `harper-ls` on `PATH` (`brew install harper`).
+text buffer: commit messages, Markdown and plain text. It runs offline,
+through eglot, and needs `harper-ls` on `PATH` (`brew install harper`).
+
+A `.md` file opens as a preview (Emacs 31's `markdown-ts-view-mode`):
+markup hidden, bigger headings, wrapped lines, read-only, with no Harper or
+git marks; tables are drawn
+with thin bars by [valign](https://github.com/casouri/valign). `i` or `SPC t m`
+switches to editing (`markdown-ts-mode`); `SPC t m` goes back. Harper
+starts only when you edit. New or empty files open for editing. In the
+preview, `TAB` / `S-TAB` move between table cells; outside a table
+`TAB` folds the heading. Line numbers count screen lines,
+so `5j` lands on the line marked 5, past wrapped and hidden lines.
 
 In a Markdown table, `TAB` / `S-TAB` move between cells. In insert state
 Return goes to the next row and adds one at the end; in normal state it
