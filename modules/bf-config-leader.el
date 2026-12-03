@@ -57,6 +57,7 @@
   "i" 'eglot-find-implementation
   "d" 'xref-find-definitions
   "D" 'xref-find-references
+  "k" 'eldoc-doc-buffer
   "x" 'flymake-show-buffer-diagnostics
   "X" 'flymake-show-project-diagnostics
   "n" 'flymake-goto-next-error

@@ -83,7 +83,7 @@ you can learn Vim as you go. Each one also works here, through evil.
 | `f` | format buffer | | `n` / `p` | next / previous error | |
 | `o` | organize imports | | `l` | start the language server | |
 | `d` | go to definition | `gd`; `gD` in the other window; `gp` in a window below | `q` | stop the language server | |
-| `D` | find references | | | documentation at point | `K` |
+| `D` | find references | | `k` | documentation at point | `K` |
 | `i` | find implementation | | | jump back / forward, line centred | `C-o` / `C-i` |
 
 | `SPC d` debug | | | |

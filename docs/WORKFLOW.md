@@ -63,7 +63,7 @@ Reading a function and wanting to see what it calls:
 | Quick look below, then close | `gp`; `gd` deeper, `C-o` back, `SPC w c` close |
 | Who calls this? | `SPC c D`, pick one, `C-o` back |
 | Implementations of an interface | `SPC c i` |
-| Documentation of the symbol | `K` |
+| Documentation of the symbol | `SPC c k` (or `K`) |
 | Functions in this file | `SPC s i` |
 
 Example: reading `handler.lua`, I see `validate(conf)`.
