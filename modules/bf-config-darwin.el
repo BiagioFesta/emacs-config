@@ -13,6 +13,8 @@
   (ls-lisp-use-insert-directory-program nil))
 
 ;; Xcode ships lldb-dap outside PATH; find it once, when dape loads.
+;; This runs before bf-config-debug copies the entry for Rust, so load
+;; this module first.
 (defvar dape-configs)
 (with-eval-after-load 'dape
   (unless (executable-find "lldb-dap")
@@ -30,7 +32,8 @@
       (call-process "osascript" nil 0 nil "-e" script))))
 
 (defvar bf-config-agent-notify-function)
-(setq bf-config-agent-notify-function #'bf-config--agent-notify-macos)
+(with-eval-after-load 'bf-config-agents
+  (setq bf-config-agent-notify-function #'bf-config--agent-notify-macos))
 
 (provide 'bf-config-darwin)
 ;;; bf-config-darwin.el ends here

@@ -23,6 +23,13 @@
                            '(help-mode compilation-mode
                              xref--xref-buffer-mode occur-mode)))
 
+;; Promoting and demoting go through `quit-window', which would kill the
+;; buffer because of `quit-window-kill-buffer'.
+(defun bf-config--popper-keep-buffer (fn &rest args)
+  "Call FN with ARGS without killing the buffer that changes status."
+  (let ((quit-window-kill-buffer nil))
+    (apply fn args)))
+
 ;; popper shows these buffers in a bottom side window, without selecting
 ;; it, and can hide, cycle and promote them.
 (use-package popper
@@ -40,12 +47,6 @@
   (popper-display-function #'popper-display-popup-at-bottom)
   (popper-group-function #'popper-group-by-perspective)
   :config
-  ;; Promoting and demoting go through `quit-window', which would kill
-  ;; the buffer because of `quit-window-kill-buffer'.
-  (defun bf-config--popper-keep-buffer (fn &rest args)
-    "Call FN with ARGS without killing the buffer that changes status."
-    (let ((quit-window-kill-buffer nil))
-      (apply fn args)))
   (advice-add 'popper-raise-popup :around #'bf-config--popper-keep-buffer)
   (advice-add 'popper-lower-to-popup :around #'bf-config--popper-keep-buffer))
 

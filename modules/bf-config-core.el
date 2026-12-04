@@ -20,12 +20,6 @@
 (defconst bf-config-darwin-p (eq system-type 'darwin)
   "Non-nil when running on macOS.")
 
-(defconst bf-config-linux-p (eq system-type 'gnu/linux)
-  "Non-nil when running on GNU/Linux.")
-
-(defconst bf-config-windows-p (memq system-type '(windows-nt cygwin))
-  "Non-nil when running on Microsoft Windows.")
-
 ;;;; Paths
 
 (defun bf-config-var-file (name)

@@ -8,6 +8,8 @@
 
 ;;; Code:
 
+(require 'evil)
+
 ;;;; Markdown
 
 ;; Emacs 31 ships markdown-ts-mode without an autoload or a file mapping.
@@ -33,8 +35,6 @@
           (and buffer-file-name (not (file-writable-p buffer-file-name)))))
    ((derived-mode-p 'markdown-ts-mode) (markdown-ts-view-mode))
    (t (user-error "Not a Markdown buffer"))))
-
-(declare-function evil-insert "evil-commands")
 
 (defun bf-config-markdown-edit-insert ()
   "Leave the Markdown preview and insert at point."
@@ -120,10 +120,8 @@ Outside a table, fold or unfold the heading."
 
 ;; Inside a table this mode binds <return>, which wins over evil's RET:
 ;; in normal state Return would add table rows.  Insert state keeps it.
-(declare-function evil-define-minor-mode-key "evil-core")
-(with-eval-after-load 'evil
-  (evil-define-minor-mode-key '(normal motion) 'markdown-ts-in-table-mode
-    (kbd "<return>") #'evil-ret))
+(evil-define-minor-mode-key '(normal motion) 'markdown-ts-in-table-mode
+  (kbd "<return>") #'evil-ret)
 
 ;; Markdown first: eglot matches derived modes, and markdown-ts-mode
 ;; derives from text-mode.

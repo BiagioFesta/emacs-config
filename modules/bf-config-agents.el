@@ -12,7 +12,9 @@
 ;;; Code:
 
 (require 'bf-config-core)
+(require 'evil)
 
+(declare-function notifications-notify "notifications")
 (declare-function agent-shell-default-agent-config-makers "agent-shell")
 (declare-function agent-shell-subscribe-to "agent-shell")
 (declare-function agent-shell-submit "agent-shell")
@@ -34,13 +36,14 @@ buffer is in the selected window of a focused frame."
   :type 'boolean
   :group 'bf-config)
 
-(defvar bf-config-agent-notify-function #'bf-config--agent-notify-dbus
-  "Function called with TITLE and BODY to show a desktop notification.")
+(defcustom bf-config-agent-notify-function #'bf-config--agent-notify-dbus
+  "Function called with TITLE and BODY to show a desktop notification."
+  :type 'function
+  :group 'bf-config)
 
 (defun bf-config--agent-notify-dbus (title body)
   "Show a notification with TITLE and BODY over D-Bus."
   (require 'notifications)
-  (declare-function notifications-notify "notifications")
   (notifications-notify :title title :body body))
 
 ;;;; Agents
@@ -120,19 +123,16 @@ buffer is in the selected window of a focused frame."
   ;; It binds <return> too, which hides RET on links and fold headers in
   ;; a GUI: run what RET runs at point instead.  Its comint prompt jumps
   ;; stop mid-line here, so move by agent-shell's blocks and items.
-  (with-eval-after-load 'evil
-    (declare-function evil-define-key "evil-core")
-    (declare-function evil-set-initial-state "evil-core")
-    (defvar agent-shell-mode-map)
-    (evil-define-key 'normal agent-shell-mode-map (kbd "RET") #'agent-shell-submit)
-    (evil-define-key '(normal insert) agent-shell-mode-map
-      [return] #'bf-config--agent-return)
-    (evil-define-key '(normal motion) agent-shell-mode-map
-      "[[" #'evil-backward-section-begin
-      "]]" #'evil-forward-section-begin
-      "gk" #'agent-shell-previous-item
-      "gj" #'agent-shell-next-item)
-    (evil-set-initial-state 'agent-shell-viewport-edit-mode 'insert)))
+  (defvar agent-shell-mode-map)
+  (evil-define-key 'normal agent-shell-mode-map (kbd "RET") #'agent-shell-submit)
+  (evil-define-key '(normal insert) agent-shell-mode-map
+    [return] #'bf-config--agent-return)
+  (evil-define-key '(normal motion) agent-shell-mode-map
+    "[[" #'evil-backward-section-begin
+    "]]" #'evil-forward-section-begin
+    "gk" #'agent-shell-previous-item
+    "gj" #'agent-shell-next-item)
+  (evil-set-initial-state 'agent-shell-viewport-edit-mode 'insert))
 
 (provide 'bf-config-agents)
 ;;; bf-config-agents.el ends here
