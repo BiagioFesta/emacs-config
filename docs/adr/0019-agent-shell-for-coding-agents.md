@@ -88,15 +88,18 @@ without asking, so the permission keys are untested.
   `SPC A` ([ADR 12](0012-embark-and-built-in-grep-edit.md)), and `C-;` and
   `C-M-;` work in the minibuffer too.
 - Use evil-collection's agent-shell module (already loaded with the rest
-  of evil-collection) and fill its gaps. Normal `RET` uses agent-shell's
-  submit, because the module's version skips the queue. `<return>`, the
-  key a GUI sends for Enter, runs what `RET` runs at point, so links and
-  fold headings work; the module only fixes this in a later version.
-  `[[`/`]]` move by agent-shell's blocks and `gk`/`gj` by its items,
-  because the comint prompt jumps it inherits stop mid-line. The compose
-  buffer starts in insert state. Diff buffers and the viewport keep the
-  module's normal-state keys (`gy`/`gn`, `q`, `gj`/`gk`), not the
-  README's Emacs state, so every agent buffer works the same way.
+  of evil-collection) and fill its gaps:
+  - Normal `RET` uses agent-shell's submit, because the module's version
+    skips the queue.
+  - `<return>`, the key a GUI sends for Enter, runs what `RET` runs at
+    point, so links and fold headings work. The module only fixes this
+    in a later version.
+  - `[[` / `]]` move by agent-shell's blocks and `gk` / `gj` by its
+    items, because the comint prompt jumps it inherits stop mid-line.
+  - The compose buffer starts in insert state.
+  - Diff buffers and the viewport keep the module's normal-state keys
+    (`gy` / `gn`, `q`, `gj` / `gk`), not the README's Emacs state, so
+    every agent buffer works the same way.
 
 ## Consequences
 

@@ -240,17 +240,11 @@ Export turns a list into the buffer that fits it: files into dired, buffers
 into ibuffer, `consult-ripgrep` matches into a grep buffer, `consult-line`
 matches into occur.
 
-**Change many files at once:**
-
-1. `SPC s p`: search the project, for example `old_name`.
-2. `C-c C-e`: export the matches to a grep buffer.
-3. `i`: edit the results (Emacs 31's `grep-edit-mode`). Use any evil
-   command, for example `:%s/old_name/new_name/g`.
-4. `C-c C-c`: finish. The files are changed in their buffers.
-5. `:wa` or `SPC f s` in each buffer: save them.
-
-The same works for `consult-line` (`SPC s s`): export with `C-c C-e`,
-then `i` in the occur buffer, and `C-c C-c` to finish.
+**Change many files at once:** `SPC s p`, `C-c C-e` to export the
+matches, `i` to edit them (Emacs 31's `grep-edit-mode`) with any evil
+command such as `:%s/old_name/new_name/g`, `C-c C-c` to finish, `:wa` to
+save. `SPC s s` and `C-c C-e` work the same on one buffer's lines. The
+steps are in [WORKFLOW.md](WORKFLOW.md).
 
 Standard Emacs keys also use consult:
 
@@ -277,8 +271,9 @@ eglot needs the server on `PATH`, for example `clangd`, `gopls`,
 `rust-analyzer`, `rass` (Python), `bash-language-server`,
 `typescript-language-server`, `lua-language-server`. Without it,
 opening such a file shows a one-line warning. What to install for each
-language, and per-project setup: [LANGUAGES.md](LANGUAGES.md). A server stops when you close its last buffer.
-Inlay hints (types shown inline as overlays) are turned off.
+language, and per-project setup: [LANGUAGES.md](LANGUAGES.md).
+A server stops when you close its last buffer. Inlay hints (types and
+parameter names shown inside the code) are turned off.
 
 **Jumping.** `gd` opens a definition in this window, asking the language
 server first, with the line centred; `C-o` jumps back.
@@ -303,7 +298,7 @@ in view above.
 pastes and puts the cursor on the last pasted character.
 
 Formatting runs only when you ask (`SPC c f`). In files over a few MB,
-typing in a tree-sitter mode slows down: each key reparses the file.
+typing in a tree-sitter mode slows down: each key makes tree-sitter parse the file again.
 
 ---
 
@@ -315,17 +310,17 @@ through eglot, and needs `harper-ls` on `PATH` (`brew install harper`).
 
 A `.md` file opens as a preview (Emacs 31's `markdown-ts-view-mode`):
 markup hidden, bigger headings, wrapped lines, read-only, with no Harper or
-git marks; tables are drawn
-with thin bars by [valign](https://github.com/casouri/valign). `i` or `SPC t m`
-switches to editing (`markdown-ts-mode`); `SPC t m` goes back. Harper
-starts only when you edit. New or empty files open for editing. In the
-preview, `TAB` / `S-TAB` move between table cells; outside a table
-`TAB` folds the heading. Line numbers count screen lines,
-so `5j` lands on the line marked 5, past wrapped and hidden lines.
+git marks. Tables are drawn with thin bars by
+[valign](https://github.com/casouri/valign). `i` or `SPC t m` switches
+to editing (`markdown-ts-mode`); `SPC t m` goes back. Harper starts only
+when you edit. New or empty files open for editing. Line numbers count
+screen lines, so `5j` lands on the line marked 5, past wrapped and
+hidden lines.
 
-In a Markdown table, `TAB` / `S-TAB` move between cells. In insert state
-Return goes to the next row and adds one at the end; in normal state it
-scrolls, as everywhere else.
+In a table, in the preview and when editing, `TAB` / `S-TAB` move
+between cells. In the preview, outside a table, `TAB` folds the heading.
+When editing, in insert state Return goes to the next row and adds one
+at the end; in normal state it moves down a line, as everywhere else.
 
 | Key | Does |
 |---|---|
@@ -508,7 +503,7 @@ include by default; the second command adds it.
 
 | Feature | What it does |
 |---|---|
-| [popper](https://github.com/karthink/popper) | Help, compile, grep, xref and terminal buffers open as popups at the bottom, without taking the focus. The compile popup follows the output as it runs, and stops at the first error. `q` closes a popup and kills its buffer; `` C-` `` or `` SPC w ` `` only hides it, so the same key brings it back. `` M-` `` / `SPC w ~` cycles popups; `` C-M-` `` / `SPC w !` turns a popup into a normal window and back. Popups are kept per workspace |
+| [popper](https://github.com/karthink/popper) | Help, compile, grep, xref and terminal buffers open as popups at the bottom, without taking the focus. The compile popup follows the output and stops at the first error. `q` closes a popup and kills its buffer. `` C-` `` or `` SPC w ` `` only hides it, and the same key brings it back. `` M-` `` / `SPC w ~` cycles popups. `` C-M-` `` / `SPC w !` turns a popup into a normal window and back. Popups are kept per workspace |
 | [vterm](https://github.com/akermu/emacs-libvterm) | A real terminal: `SPC o t` opens the project's own, at its root, as a popup. Its first start compiles a module (needs `cmake`, `libtool` and `libvterm`: `brew install cmake libtool libvterm` on macOS, `libvterm-dev` on Debian/Ubuntu) |
 | Splits | A new split opens below or to the right and takes the focus; all windows in the row resize evenly |
 | winner | Undo window layout changes: `SPC w u` |
