@@ -1,11 +1,6 @@
 /var/
 /local-preload.el
 /local.el
-/auto-save-list/
-/eln-cache/
-/elpa/
-/transient/
 *.elc
-/user-lisp/.user-lisp-autoloads.el
 .DS_Store
-/agent-shell/
+/.claude/worktrees/

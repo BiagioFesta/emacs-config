@@ -9,6 +9,7 @@ leader key (`SPC`). Built layer by layer; each decision is recorded in
 - Emacs **31.1** or newer, on macOS or Linux (macOS:
   `brew install --cask emacs-app`).
 - `git`. For some packages: a C compiler (tree-sitter grammars, vterm).
+- For `make bench` and `make test-channels`: `rsync` and `perl`.
 - Optional tools per language: see [docs/LANGUAGES.md](docs/LANGUAGES.md).
 
 ## Try it

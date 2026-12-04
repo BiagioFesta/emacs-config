@@ -1,6 +1,6 @@
 EMACS   ?= emacs
 CONFIG  := $(abspath .)
-SOURCES := early-init.el init.el $(wildcard modules/*.el) $(wildcard user-lisp/*.el) $(wildcard bench/*.el) $(wildcard test/*.el)
+SOURCES := early-init.el init.el $(wildcard modules/*.el) $(wildcard bench/*.el) $(wildcard test/*.el)
 
 BENCH_DATA := $(CONFIG)/var/bench
 REPO       ?= $(CONFIG)
@@ -21,7 +21,7 @@ tty:
 # No stdin: a package that prompts while loading fails instead of hanging.
 check:
 	@out=$$(mktemp -d); \
-	$(EMACS) -Q --batch -L modules -L user-lisp \
+	$(EMACS) -Q --batch -L modules \
 	  --eval '(setq user-emacs-directory "$(CONFIG)/")' \
 	  -l early-init.el \
 	  --eval '(package-activate-all)' \

@@ -84,6 +84,7 @@ Every new layer, package, key or behaviour goes through these steps. The user de
 
 - `make check` byte-compiles everything and fails on any warning. It must pass before a commit.
 - `make run` / `make tty` launch Emacs with this config, isolated from `~/.emacs.d`.
+- `make bench` runs the benchmarks, `make test-channels` the package tests, and `make clean` deletes stray `.elc` files.
 - Build one layer at a time and test it in a running Emacs.
 - Record significant decisions, with their alternatives and evidence, as ADRs in `docs/adr/` (see ADR 0001). Keep this file to guidelines.
 - **Keep [docs/GUIDE.md](docs/GUIDE.md) up to date in the same commit** as any change users can see: a package, a key, an option, a behaviour. It stays short: one line per package, tables for keys.

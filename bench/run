@@ -9,34 +9,20 @@
 #   KEY=K         key used by the move scenario (default C-n)
 #   GUI=1         run the macOS GUI app (EMACS_APP, default /Applications/Emacs.app)
 #
+# Needs perl and rsync.
+#
 # Runs Emacs in a pseudo-terminal so redisplay is real, against a
 # throwaway copy of the config, and prints min/median/mean seconds.
 
 set -eu
 
-scenario=$1
+scenario=${1:?usage: bench/run SCENARIO [ARG]}
 arg=${2:-}
 runs=${RUNS:-5}
 here=$(cd "$(dirname "$0")" && pwd)
 scratch=$(mktemp -d)
 results=$(mktemp)
 trap 'rm -rf "$scratch" "$results"' EXIT
-
-# Run "$@" with a timeout, reading from a pipe that never delivers EOF.
-# EOF on stdin looks like pending input to Emacs, which cuts short work
-# that yields to the user (auto-revert passes) and file notifications.
-# A child keeps the pipe open until the command exits.
-with_timeout_and_open_stdin() {
-  perl -e '
-    my $timeout = shift;
-    pipe(my $r, my $w) or die;
-    if (!fork) { close $r; my $p = getppid; sleep 1 while getppid == $p; exit }
-    close $w;
-    open STDIN, "<&", $r or die;
-    alarm $timeout;
-    exec @ARGV or die;
-  ' "$@"
-}
 
 # Run the GUI app and wait for it, killing it after the timeout.
 run_gui() {
@@ -62,7 +48,6 @@ run_gui() {
 config=${CONFIG_DIR:-$scratch}
 if [ -z "${CONFIG_DIR:-}" ]; then
   (cd "$here/.." && rsync -a --exclude "*.elc" early-init.el init.el modules "$config/")
-  [ -d "$here/../user-lisp" ] && cp -R "$here/../user-lisp" "$config/"
   # Reuse the installed packages, so runs never download or install.
   if [ -d "$here/../var/elpa" ]; then
     mkdir -p "$config/var"
@@ -79,8 +64,8 @@ while [ "$i" -lt "$runs" ]; do
   else
     BF_BENCH_SCENARIO=$scenario BF_BENCH_ARG=$arg BF_BENCH_OUT=$out \
     BF_BENCH_SETUP=${SETUP:-} BF_BENCH_PROFILE=${PROFILE:-} BF_BENCH_KEY=${KEY:-} TERM=vt100 \
-      with_timeout_and_open_stdin "${TIMEOUT:-60}" \
-      script -q /dev/null emacs -nw --init-directory="$config" ${EMACS_ARGS:-} \
+      "$here/open-stdin" "${TIMEOUT:-60}" \
+      "$here/pty" emacs -nw --init-directory="$config" ${EMACS_ARGS:-} \
         -l "$here/bf-bench.el" \
         --eval "(add-hook 'emacs-startup-hook #'bf-bench-run 200)" \
         >/dev/null 2>&1 || true

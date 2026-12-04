@@ -1,6 +1,7 @@
 #!/bin/sh
 # Usage: test/channels [CHANNEL...]      (default: edge stable)
 #   TIMEOUT=S   seconds allowed per step (default 600)
+#   EMACS_APP=P the macOS GUI app (default /Applications/Emacs.app)
 #
 # For each package channel, in a throwaway config:
 #   1. install the packages (MELPA review off, in the copy only);
@@ -17,19 +18,6 @@ timeout=${TIMEOUT:-600}
 channels=${*:-edge stable}
 status=0
 
-# Run "$@" with a timeout, reading from a pipe that never delivers EOF.
-with_timeout_and_open_stdin() {
-  perl -e '
-    my $timeout = shift;
-    pipe(my $r, my $w) or die;
-    if (!fork) { close $r; my $p = getppid; sleep 1 while getppid == $p; exit }
-    close $w;
-    open STDIN, "<&", $r or die;
-    alarm $timeout;
-    exec @ARGV or die;
-  ' "$@"
-}
-
 # Emacs expression running test/startup-checks.el, reporting to FILE.
 startup_report() {
   printf '%s' "(progn (load \"$here/test/startup-checks.el\" nil t) (add-hook 'emacs-startup-hook (lambda () (bf-test-startup-report \"$1\")) 200))"
@@ -39,7 +27,6 @@ for channel in $channels; do
   dir=$(mktemp -d)
   trap 'rm -rf "$dir"' EXIT
   (cd "$here" && rsync -a --exclude "*.elc" early-init.el init.el modules "$dir/")
-  [ -d "$here/user-lisp" ] && cp -R "$here/user-lisp" "$dir/"
   cat >"$dir/local-preload.el" <<EOF
 ;;; local-preload.el --- channel test -*- lexical-binding: t; -*-
 (setq bf-config-package-channel '$channel)
@@ -49,7 +36,7 @@ EOF
 
   echo "== $channel"
 
-  with_timeout_and_open_stdin "$timeout" \
+  "$here/bench/open-stdin" "$timeout" \
     emacs --batch --eval "(setq user-emacs-directory \"$dir/\")" \
       -l "$dir/early-init.el" --eval '(package-activate-all)' \
       -l "$dir/init.el" >"$dir/install.log" 2>&1 || true
@@ -64,11 +51,12 @@ EOF
   echo "   install: $warnings warning/error lines in package code"
   grep -iE 'warning|error' "$dir/install.log" | sort -u | head -15 | sed 's/^/     /'
 
-  if (cd "$here" && emacs -Q --batch -L modules -L user-lisp \
+  mkdir -p "$dir/elc"
+  if (cd "$here" && emacs -Q --batch -L modules \
         --eval "(setq user-emacs-directory \"$dir/\")" -l early-init.el \
         --eval '(package-activate-all)' \
         --eval '(setq use-package-ensure-function (quote ignore))' \
-        --eval '(setq byte-compile-dest-file-function (lambda (f) (concat (make-temp-name "/tmp/bf-check-") ".elc")))' \
+        --eval "(setq byte-compile-dest-file-function (lambda (f) (expand-file-name (concat (file-name-nondirectory f) \"c\") \"$dir/elc\")))" \
         --eval '(setq byte-compile-error-on-warn t)' \
         -f batch-byte-compile early-init.el init.el modules/*.el \
         </dev/null >"$dir/check.log" 2>&1); then
@@ -76,10 +64,9 @@ EOF
   else
     echo "   check: FAILED"; sed 's/^/     /' "$dir/check.log" | head -10; status=1
   fi
-  rm -f /tmp/bf-check-*.elc
 
-  TERM=vt100 with_timeout_and_open_stdin 120 \
-    script -q /dev/null emacs -nw --init-directory="$dir" \
+  TERM=vt100 "$here/bench/open-stdin" 120 \
+    "$here/bench/pty" emacs -nw --init-directory="$dir" \
       --eval "$(startup_report "$dir/tty.txt")" >/dev/null 2>&1 || true
   if [ "$(cat "$dir/tty.txt" 2>/dev/null)" = "none" ]; then
     echo "   terminal startup: no warnings"
@@ -87,8 +74,9 @@ EOF
     echo "   terminal startup: WARNINGS"; sed 's/^/     /' "$dir/tty.txt" 2>/dev/null | head -10; status=1
   fi
 
-  if [ -d /Applications/Emacs.app ]; then
-    open -n -W -a /Applications/Emacs.app --args --init-directory="$dir" \
+  app=${EMACS_APP:-/Applications/Emacs.app}
+  if [ -d "$app" ]; then
+    open -n -W -a "$app" --args --init-directory="$dir" \
       --eval "$(startup_report "$dir/gui.txt")" &
     pid=$!; ticks=0
     while kill -0 "$pid" 2>/dev/null && [ "$ticks" -lt 600 ]; do sleep 0.2; ticks=$((ticks + 1)); done
@@ -99,6 +87,8 @@ EOF
     else
       echo "   GUI startup: WARNINGS"; sed 's/^/     /' "$dir/gui.txt" 2>/dev/null | head -10; status=1
     fi
+  else
+    echo "   GUI startup: skipped (needs the macOS app; set EMACS_APP)"
   fi
 
   gpgconf --homedir "$dir/var/elpa/gnupg" --kill gpg-agent 2>/dev/null || true
