@@ -362,10 +362,9 @@ agent-shell module, plus a few fixes in this config.
 
 | Key | Does |
 |---|---|
-| `SPC l l` | go to the project's agent (starts one if none) |
-| `SPC l t` | show / hide the agent in this window; hiding brings back the code |
+| `SPC l l` | go to the project's agent in the other window, or a new one on the right (starts an agent if none); a selected region or the error at point goes into its prompt |
+| `SPC l t` | show / hide the agent; hiding gives the window back |
 | `SPC b p` / `C-^` | back to the previous buffer (your code) |
-| `SPC w v` then `SPC l l` | code and agent side by side |
 | `SPC w w` / `SPC w h` `SPC w l` | move between the two windows |
 | `SPC l b` | switch to another agent (another project or task) |
 | `SPC TAB TAB` | switch task: each `SPC l w` worktree has its own workspace |

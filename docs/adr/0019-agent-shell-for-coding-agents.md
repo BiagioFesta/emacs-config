@@ -80,6 +80,10 @@ without asking, so the permission keys are untested.
   default (`bf-config-agent-notify`). macOS uses AppleScript (in-process
   in the GUI), Linux uses D-Bus.
 - Ask to resume or start fresh. Show context and cost in the header.
+- Agents open in the other window, or a new one on the right, never
+  over the code (`agent-shell-display-action`; its default takes the
+  current window). A fixed side panel was considered: `SPC w o` would
+  not close it and it cannot be split.
 - Agent commands go on `SPC l`, not `SPC a`: embark acts on `SPC a` and
   `SPC A` ([ADR 12](0012-embark-and-built-in-grep-edit.md)), and `C-;` and
   `C-M-;` work in the minibuffer too.

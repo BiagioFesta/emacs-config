@@ -99,6 +99,12 @@ buffer is in the selected window of a focused frame."
              agent-shell-jump-to-latest-permission-button-row)
   :custom
   (agent-shell-agent-configs #'bf-config--agent-installed-configs)
+  ;; Keep the code in view: the other window, or a new one on the right.
+  (agent-shell-display-action
+   '((display-buffer-reuse-window display-buffer-use-some-window
+      display-buffer-in-direction)
+     (direction . right)
+     (inhibit-same-window . t)))
   (agent-shell-preferred-agent-config
    (and bf-config-agent-preferred (cons 'preselect bf-config-agent-preferred)))
   (agent-shell-dot-subdir-function #'bf-config--agent-data-dir)

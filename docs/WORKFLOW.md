@@ -177,8 +177,9 @@ quits. Setup per language: [DEBUGGING.md](DEBUGGING.md).
 
 | Need | Keys |
 |---|---|
-| Ask the project's agent | `SPC l l`, type, `ESC`, `RET` |
-| Code and agent side by side | `SPC w v`, then `SPC l l` |
+| Ask the project's agent, code still in view | `SPC l l`, type, `ESC`, `RET` |
+| Change a piece of code | `v` (again to grow), `SPC l l`, say what to change, `ESC` `RET`; `y` on the diff |
+| Fix the error under the cursor | `SPC l l`: the error is in the prompt; "fix this", `ESC` `RET` |
 | Send the file I am in | `SPC l f` |
 | A long prompt | `SPC l c`, write, `ZZ` |
 | Answer a permission request | `y` / `n` / `v` |
