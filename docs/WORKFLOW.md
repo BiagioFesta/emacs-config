@@ -138,6 +138,7 @@ Tip: keep two windows at most while coding; a third usually means a popup
 | Next / previous problem | `SPC c n` / `SPC c p` |
 | All in this buffer / project | `SPC c x` / `SPC c X` |
 | Fix it | `SPC c a` on it |
+| Format the file | `SPC c f` |
 
 ## Build, test, run
 
@@ -147,6 +148,7 @@ Tip: keep two windows at most while coding; a third usually means a popup
 |---|---|
 | Compile or run tests | `SPC p c`, edit the command once, `RET` |
 | Jump to an error in the output | `RET` on it |
+| Give a project its own command | `compile-command` in its `.dir-locals.el` ([LANGUAGES.md](LANGUAGES.md)) |
 | A terminal at the project root | `SPC o t`, `` SPC w ` `` to hide it |
 | A second terminal here | `SPC o T` |
 

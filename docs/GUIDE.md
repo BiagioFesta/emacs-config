@@ -269,14 +269,15 @@ Standard Emacs keys also use consult:
 | Feature | What it does |
 |---|---|
 | Tree-sitter | Every language uses its tree-sitter mode: faster highlighting and indentation. The first time you open a language, Emacs asks to install its grammar (it needs git and a C compiler); grammars go to `var/tree-sitter/` |
-| eglot | Language servers (LSP): completion, go to definition, rename, code actions. It starts by itself in C, C++, Go, Rust, Python, JavaScript, TypeScript and Lua, if the server is installed; elsewhere use `SPC c l` |
+| eglot | Language servers (LSP): completion, go to definition, rename, code actions. It starts by itself in Bash, C, C++, Go, Rust, Python, JavaScript, TypeScript and Lua, if the server is installed; elsewhere use `SPC c l` |
 | flymake | Shows errors and warnings from the language server, in the fringe and with `SPC c x` |
 | xref | Go to definition (`gd`, `SPC c d`; `gD` in the other window) and find references (`SPC c D`), through eglot or, without a server, a text search with ripgrep (grep if `rg` is missing) |
 
 eglot needs the server on `PATH`, for example `clangd`, `gopls`,
-`rust-analyzer`, `pyright`, `typescript-language-server`,
-`lua-language-server`. Without it, opening such a file shows a
-one-line warning. A server stops when you close its last buffer.
+`rust-analyzer`, `rass` (Python), `bash-language-server`,
+`typescript-language-server`, `lua-language-server`. Without it,
+opening such a file shows a one-line warning. What to install for each
+language, and per-project setup: [LANGUAGES.md](LANGUAGES.md). A server stops when you close its last buffer.
 Inlay hints (types shown inline as overlays) are turned off.
 
 **Jumping.** `gd` opens a definition in this window, asking the language

@@ -57,9 +57,10 @@ In it, `gd' goes deeper and `C-o' back; `SPC w c' closes it."
 
 ;;;; LSP
 
+;; Not sh-mode: zsh scripts stay there, and the Bash server misreads them.
 (use-package eglot
   :hook ((c-ts-mode c++-ts-mode go-ts-mode rust-ts-mode python-ts-mode
-          js-ts-mode typescript-ts-mode tsx-ts-mode lua-ts-mode)
+          js-ts-mode typescript-ts-mode tsx-ts-mode lua-ts-mode bash-ts-mode)
          . eglot-ensure)
   :commands (eglot-code-actions eglot-code-action-organize-imports
              eglot-rename eglot-format-buffer eglot-find-implementation
