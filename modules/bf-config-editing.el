@@ -10,7 +10,8 @@
 
 ;; Shows the built-in undo history as a tree (SPC s u).
 (use-package vundo
-  :ensure t)
+  :ensure t
+  :defer t)
 
 ;; Emacs 31 hideshow folds tree-sitter blocks; evil's z keys drive it.
 (use-package hideshow

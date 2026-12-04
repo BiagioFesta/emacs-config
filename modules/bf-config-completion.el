@@ -16,6 +16,7 @@
 
 (use-package orderless
   :ensure t
+  :defer t
   :custom
   (completion-styles '(orderless basic))
   ;; File names keep prefix completion, so ~/.e/i<TAB> expands paths.
@@ -68,6 +69,7 @@
 ;; Each `add-hook' goes first: the resulting order is file, keyword, words.
 (use-package cape
   :ensure t
+  :defer t
   :init
   (add-hook 'completion-at-point-functions #'cape-dabbrev)
   (add-hook 'completion-at-point-functions #'cape-keyword)
