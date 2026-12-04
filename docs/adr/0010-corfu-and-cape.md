@@ -9,7 +9,7 @@ Accepted
 ## Context
 
 Completion in buffers goes through `completion-at-point-functions`
-(capfs). Eglot and the Emacs Lisp mode provide capfs; the default UI is
+(CAPFs). Eglot and the Emacs Lisp mode provide CAPFs; the default UI is
 the `*Completions*` buffer. Current configs (Doom, Prot, Bedrock,
 Emacs Redux) use corfu for the popup and cape for extra capfs; company
 is now the minority choice. Corfu and cape are on GNU ELPA, by the

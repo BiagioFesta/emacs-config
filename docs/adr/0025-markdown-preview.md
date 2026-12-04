@@ -61,6 +61,6 @@ Switching re-runs the mode: about 70 ms on a short file and 200 ms on
 `docs/GUIDE.md`; the first switch to editing also loads eglot. Inside
 tables the preview keeps the markup (`**`, links). valign re-aligns
 tables on every redisplay, only in previews: scrolling all of
-`docs/GUIDE.md` takes about 270 ms instead of 100 ms (about 8 ms more
+a file of about 550 lines takes about 270 ms instead of 100 ms (about 8 ms more
 per page). It does nothing in a terminal.
 `:e!` re-opens the file in the preview.

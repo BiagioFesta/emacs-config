@@ -4,13 +4,13 @@ Date: 2026-11-28
 
 ## Status
 
-Accepted
+Accepted. `.md` files now open in the preview of [ADR 25](0025-markdown-preview.md); Harper runs when you edit.
 
 ## Context
 
 The user writes English as a second language and wants unobtrusive
 spelling and grammar checks, with word suggestions, in commit messages
-and other text. Layer 10 turned off Emacs's ispell word completion in
+and other text. ADR 10 turned off Emacs's ispell word completion in
 text modes, because each new prefix started a process and the popup
 showed dictionary words while typing.
 

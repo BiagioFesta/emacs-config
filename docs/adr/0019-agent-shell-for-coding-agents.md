@@ -8,9 +8,9 @@ Accepted
 
 ## Context
 
-The user works with coding agents: Claude Code and OpenCode on this
-machine, Codex on another. Emacs should work as an agentic development
-environment (ADE), like Paseo or Conductor. That means several agents in
+The user works with coding agents: Claude Code, OpenCode and Codex.
+Emacs should work as an agentic development environment, like Paseo or
+Conductor. That means several agents in
 parallel, each in its own git worktree, a review of their changes before
 merge, alerts, resumable sessions, and cost and context indicators. It
 must stay generic: no agent, model or gateway named in the repository.

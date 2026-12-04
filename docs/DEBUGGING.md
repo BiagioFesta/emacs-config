@@ -16,8 +16,7 @@ Status of each recipe:
 
 1. Build the program with debug information (see each language).
 2. Open a source file of the project and put the cursor on a line.
-3. `SPC d b`: toggle a breakpoint (a marker in the fringe, or `B` in the
-   margin).
+3. `SPC d b`: toggle a breakpoint (a marker in the fringe).
 4. `SPC d d`: start. Emacs asks for a configuration such as
    `lldb-dap :program "target/debug/app"`. `TAB` completes the names; the
    history (`M-p`) brings back the last ones.

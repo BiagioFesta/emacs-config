@@ -1,9 +1,10 @@
 # Using this Emacs
 
 A fast, minimal Emacs 31 setup with Vim keys. One key, **SPC**, opens
-every command. This page is the whole manual: keys first, then what
-each package does. For which keys to use together, task by task, see
-[WORKFLOW.md](WORKFLOW.md).
+every command. This page lists the keys first, then what each package
+does. Other guides: [WORKFLOW.md](WORKFLOW.md) (which keys to use
+together, task by task), [LANGUAGES.md](LANGUAGES.md),
+[DEBUGGING.md](DEBUGGING.md) and [CODING-AGENTS.md](CODING-AGENTS.md).
 
 ---
 
@@ -114,7 +115,6 @@ After any `SPC d` step, `n`, `s`, `o`, `c` repeat without the leader
 | `s` / `v` | split below / right | `C-w s` / `C-w v` | `r` | rename |
 | `c` / `o` | close this / close others | `C-w c` / `C-w o` | `a` | add buffer |
 | `=` | equal sizes | `C-w =` | `k` | kill workspace |
-| `a` | jump to window by letter | | | |
 | `u` / `U` | undo / redo layout | | | |
 | `` ` `` | hide / show the last popup | | | |
 | `~` | next popup | | | |
@@ -365,7 +365,7 @@ agent-shell module, plus a few fixes in this config.
 |---|---|
 | `SPC l l` | go to the project's agent in the other window, or a new one on the right (starts an agent if none); a selected region or the error at point goes into its prompt |
 | `SPC l t` | show / hide the agent; hiding gives the window back |
-| `SPC b p` / `C-^` | back to the previous buffer (your code) |
+| `C-^` | back to the last buffer (your code) |
 | `SPC w w` / `SPC w h` `SPC w l` | move between the two windows |
 | `SPC l b` | switch to another agent (another project or task) |
 | `SPC TAB TAB` | switch task: each `SPC l w` worktree has its own workspace |
@@ -444,8 +444,7 @@ the bottom, and values appear next to the code while stopped.
 
 | Language | Debugger |
 |---|---|
-| C, C++, Rust | `lldb-dap` (`lldb-dap-rust` for Rust shows `Vec` and `String` contents): from Xcode on macOS (found by itself), `brew install llvm` or your distribution's lldb on Linux. Build with debug info (`-g`, `cargo build`) |
-| Go | `dlv` (`brew install delve`) |
+| C, C++, Rust | `lldb-dap` (`lldb-dap-rust` for Rust shows `Vec` and `String` contents): from Xcode on macOS (found by itself); on Linux `gdb` 14.1 or newer for C and C++, or your distribution's lldb. Build with debug info (`-g`, `cargo build`) |
 | Python | `debugpy` in the project's virtualenv (`pip install debugpy`) |
 
 Install steps for macOS and Linux, Rust and Lua setups, and
@@ -545,7 +544,7 @@ perspective also has its own prefix, `C-c M-p`.
 |---|---|
 | `make check` | Byte-compile everything; any warning fails |
 | `make test-channels` | Install and start the config on both package channels |
-| `make bench` | Startup, file-open and scroll benchmarks |
+| `make bench` | Startup, file-open, scroll and long-line benchmarks |
 
 Rules for changes: [AGENTS.md](../AGENTS.md). Decisions and their
 measurements: [docs/adr/](adr/).

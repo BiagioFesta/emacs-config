@@ -4,7 +4,7 @@ Date: 2026-11-28
 
 ## Status
 
-Accepted
+Accepted. Bash was added to the eglot list by [ADR 26](0026-language-tooling.md).
 
 ## Context
 

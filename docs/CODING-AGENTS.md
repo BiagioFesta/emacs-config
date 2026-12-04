@@ -89,8 +89,11 @@ M-: (executable-find "claude-agent-acp")
 ```
 
 Emacs gets `PATH` from the program that starts it (ADR 0006). Started from
-a terminal, it has your shell's `PATH`. Started from the Dock or Finder,
-it has the system `PATH`: run `make run`, or start Emacs from a terminal.
+a terminal, it has your shell's `PATH`. The emacsformacosx build started
+from the Dock or Finder also gets your login shell's environment, so put
+`PATH` in `~/.zprofile` or `~/.zshenv`, not `~/.zshrc`. Other builds and
+Linux services take it from the OS: start Emacs from a terminal, or run
+`make run`.
 
 ## Per machine
 

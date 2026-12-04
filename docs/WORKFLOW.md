@@ -45,7 +45,7 @@ what belongs to the task at hand (Doom and Spacemacs work the same way).
 | A file in this project | `SPC SPC`, type parts of the path: `plug hand` |
 | A file anywhere | `SPC .`, `TAB` expands `~/.e/i` |
 | An open buffer | `SPC ,` |
-| The buffer I was just in | `C-^` or `SPC b p` |
+| The buffer I was just in | `C-^` |
 | The folder of this project | `SPC p d` |
 
 Tip: to toggle between two files, `C-^` beats any list.
@@ -83,7 +83,7 @@ will, `gD` when I need both for a long time.
 | A word in this buffer | `/word`, `n` / `N`; or `SPC s s` for a list with preview |
 | The word under the cursor | `*` / `#` |
 | Text in the whole project | `SPC s p` |
-| Narrow the results to one folder | in `SPC s p`, type `#text -- -g *.lua` |
+| Narrow the results to one file type | in `SPC s p`, type `#text -- -g *.lua` |
 | Keep the results open | `C-c C-e` in the list |
 
 ## Rename or change many places
@@ -180,7 +180,7 @@ quits. Setup per language: [DEBUGGING.md](DEBUGGING.md).
 | Need | Keys |
 |---|---|
 | Ask the project's agent, code still in view | `SPC l l`, type, `ESC`, `RET` |
-| Change a piece of code | `v` (again to grow), `SPC l l`, say what to change, `ESC` `RET`; `y` on the diff |
+| Change a piece of code | `v` (again to grow), `SPC l l`, say what to change, `ESC` `RET`; `gy` on the diff |
 | Fix the error under the cursor | `SPC l l`: the error is in the prompt; "fix this", `ESC` `RET` |
 | Send the file I am in | `SPC l f` |
 | A long prompt | `SPC l c`, write, `ZZ` |

@@ -1,6 +1,7 @@
 # Languages: what to install
 
-How to set up Bash, C, C++, Lua, Python and Rust. Emacs talks to a
+How to set up Bash, C, C++, Lua, Python and Rust, with a short note
+on the others. Emacs talks to a
 language server for each language through eglot, so the same keys work
 everywhere:
 
@@ -24,6 +25,7 @@ only the languages you use. Debuggers are in [DEBUGGING.md](DEBUGGING.md).
 | Lua | lua-language-server | the server (`.editorconfig`) | the server |
 | Python | rass (ty + ruff) | ruff | ty, ruff |
 | Rust | rust-analyzer | rustfmt | `cargo check` |
+| Go, JavaScript, TypeScript | see the end | the server | the server |
 
 Status of each recipe:
 
@@ -140,6 +142,19 @@ in one project, add a `.dir-locals.el` at its root:
 Clippy is slower than `cargo check` on large workspaces, which is why it
 is per project. `M-x eglot-show-workspace-configuration` shows what the
 server receives.
+
+## Other languages
+
+*Status: from docs*
+
+eglot also starts by itself in Go, JavaScript, TypeScript and TSX:
+
+```bash
+brew install gopls
+npm install -g typescript typescript-language-server
+```
+
+On Linux, use your distribution's `gopls`.
 
 ---
 

@@ -4,7 +4,7 @@ Date: 2026-11-28
 
 ## Status
 
-Accepted
+Accepted. `C-u` now runs the animated scroll of [ADR 24](0024-smooth-half-page-scroll.md).
 
 ## Context
 
@@ -33,8 +33,8 @@ than Emacs 30 and 31 and gives compile warnings there (obsolete
   channel. evil-collection follows the channel: its NonGNU release
   (September 2026) is recent enough for `stable`.
 - Use the built-in `undo-redo` as undo system.
-- Use SPC as leader key, with evil's own leader support and the
-  built-in which-key; no general.el (no release since June 2025).
+- Use SPC as leader key, through its own intercept keymap
+  (`bf-config-leader-mode`) and the built-in which-key; no general.el (no release since June 2025).
 - `C-u` scrolls up and `Y` yanks to the end of the line; the universal
   argument moves to `SPC u`.
 
