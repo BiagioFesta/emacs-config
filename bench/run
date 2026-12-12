@@ -1,0 +1,89 @@
+#!/bin/sh
+# Usage: bench/run SCENARIO [ARG]
+#   RUNS=N        repetitions (default 5)
+#   TIMEOUT=S     seconds before a run is abandoned (default 60)
+#   SETUP=ELISP   variant evaluated before the scenario
+#   EMACS_ARGS    extra Emacs arguments, e.g. -Q for a baseline
+#   PROFILE=FILE  write the CPU profiler call tree of the last run to FILE
+#   CONFIG_DIR=D  run against D, kept as is, instead of a throwaway copy
+#   KEY=K         key used by the move scenario (default C-n)
+#   GUI=1         run the macOS GUI app (EMACS_APP, default /Applications/Emacs.app)
+#
+# Needs perl and rsync.
+#
+# Runs Emacs in a pseudo-terminal so redisplay is real, against a
+# throwaway copy of the config, and prints min/median/mean seconds.
+
+set -eu
+
+scenario=${1:?usage: bench/run SCENARIO [ARG]}
+arg=${2:-}
+runs=${RUNS:-5}
+here=$(cd "$(dirname "$0")" && pwd)
+scratch=$(mktemp -d)
+results=$(mktemp)
+trap 'rm -rf "$scratch" "$results"' EXIT
+
+# Run the GUI app and wait for it, killing it after the timeout.
+run_gui() {
+  open -n -W -a "${EMACS_APP:-/Applications/Emacs.app}" \
+    --env "BF_BENCH_SCENARIO=$scenario" --env "BF_BENCH_ARG=$arg" \
+    --env "BF_BENCH_OUT=$out" --env "BF_BENCH_SETUP=${SETUP:-}" \
+    --env "BF_BENCH_PROFILE=${PROFILE:-}" --env "BF_BENCH_KEY=${KEY:-}" \
+    --args --init-directory="$config" ${EMACS_ARGS:-} -l "$here/bf-bench.el" \
+    --eval "(add-hook 'emacs-startup-hook #'bf-bench-run 200)" &
+  gui_pid=$!
+  ticks=0
+  while kill -0 "$gui_pid" 2>/dev/null; do
+    if [ "$ticks" -ge $(( ${TIMEOUT:-60} * 5 )) ]; then
+      pkill -f -- "--init-directory=$config" || true
+      break
+    fi
+    sleep 0.2
+    ticks=$((ticks + 1))
+  done
+  wait "$gui_pid" 2>/dev/null || true
+}
+
+config=${CONFIG_DIR:-$scratch}
+if [ -z "${CONFIG_DIR:-}" ]; then
+  (cd "$here/.." && rsync -a --exclude "*.elc" early-init.el init.el modules "$config/")
+  # Reuse the installed packages, so runs never download or install.
+  if [ -d "$here/../var/elpa" ]; then
+    mkdir -p "$config/var"
+    rsync -a --exclude 'gnupg/S.*' "$here/../var/elpa" "$config/var/"
+    cp "$here"/../var/package-quickstart.el* "$config/var/" 2>/dev/null || true
+  fi
+fi
+
+i=0
+while [ "$i" -lt "$runs" ]; do
+  out=$(mktemp)
+  if [ -n "${GUI:-}" ]; then
+    run_gui
+  else
+    BF_BENCH_SCENARIO=$scenario BF_BENCH_ARG=$arg BF_BENCH_OUT=$out \
+    BF_BENCH_SETUP=${SETUP:-} BF_BENCH_PROFILE=${PROFILE:-} BF_BENCH_KEY=${KEY:-} TERM=vt100 \
+      "$here/open-stdin" "${TIMEOUT:-60}" \
+      "$here/pty" emacs -nw --init-directory="$config" ${EMACS_ARGS:-} \
+        -l "$here/bf-bench.el" \
+        --eval "(add-hook 'emacs-startup-hook #'bf-bench-run 200)" \
+        >/dev/null 2>&1 || true
+  fi
+  line=$(cat "$out")
+  rm -f "$out"
+  case $line in
+    "")      echo "$scenario: timed out after ${TIMEOUT:-60}s" >&2; break ;;
+    ERROR*)  echo "$scenario: $line" >&2; break ;;
+    *)       echo "$line" >>"$results" ;;
+  esac
+  i=$((i + 1))
+done
+
+[ -s "$results" ] || exit 1
+sort -n "$results" | awk -v s="$scenario" '
+  { t[NR] = $1; sum += $1; gc += $2; gct += $3 }
+  END {
+    printf "%-10s runs=%d  min=%.4fs  median=%.4fs  mean=%.4fs  gcs=%.1f  gc-pause=%.1fms\n",
+      s, NR, t[1], t[int((NR + 1) / 2)], sum / NR, gc / NR, (gc ? 1000 * gct / gc : 0)
+  }'

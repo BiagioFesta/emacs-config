@@ -1,0 +1,14 @@
+#!/bin/sh
+# Usage: bench/pty COMMAND [ARG...]
+#
+# Run COMMAND in a pseudo-terminal, so Emacs redisplays for real.  BSD
+# script (macOS) takes the command as arguments; util-linux script
+# (Linux) wants it as one string.
+if script --version 2>&1 | grep -q util-linux; then
+  cmd=
+  for arg in "$@"; do
+    cmd="$cmd '$(printf %s "$arg" | sed "s/'/'\\\\''/g")'"
+  done
+  exec script -qec "$cmd" /dev/null
+fi
+exec script -q /dev/null "$@"

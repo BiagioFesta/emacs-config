@@ -1,0 +1,6 @@
+/var/
+/local-preload.el
+/local.el
+*.elc
+.DS_Store
+/.claude/worktrees/

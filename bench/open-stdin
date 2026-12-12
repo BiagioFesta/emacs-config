@@ -1,0 +1,24 @@
+#!/usr/bin/perl
+# Usage: bench/open-stdin SECONDS COMMAND [ARG...]
+#
+# Run COMMAND with a timeout, reading from a pipe that never delivers
+# EOF.  EOF on stdin looks like pending input to Emacs, which cuts short
+# work that yields to the user (auto-revert passes) and file
+# notifications.  A child keeps the pipe open until the command exits.
+use strict;
+use warnings;
+
+my $timeout = shift;
+die "usage: open-stdin SECONDS COMMAND [ARG...]\n" unless $timeout && @ARGV;
+
+pipe(my $r, my $w) or die "pipe: $!";
+if (!fork) {
+  close $r;
+  my $parent = getppid;
+  sleep 1 while getppid == $parent;
+  exit;
+}
+close $w;
+open STDIN, "<&", $r or die "dup: $!";
+alarm $timeout;
+exec @ARGV or die "exec: $!";
